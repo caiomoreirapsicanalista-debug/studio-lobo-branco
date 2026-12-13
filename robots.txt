@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studiolobobranco.com.br/sitemap.xml
