@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), main=$('#conteudo'), topbar=$('#top'), popup=$('#dialog')
 const glyphs={
+ gamepad:'<path d="M8 5h8c2.5 0 3.8 1.7 4.4 4.4l1.5 7.2c.6 3-2.4 4.2-4.2 2.1L15.3 16H8.7l-2.4 2.7c-1.8 2.1-4.8.9-4.2-2.1l1.5-7.2C4.2 6.7 5.5 5 8 5Z"/><path d="M6.2 10.5h4m-2-2v4m6.1-1.1h.1m2.6-2h.1"/>',
  search:'<circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/>',
  mark:'<path d="M6.8 3h10.4a1.8 1.8 0 0 1 1.8 1.8V22l-7-4.8L5 22V4.8A1.8 1.8 0 0 1 6.8 3Z"/>',
  pen:'<path d="M13 4H4v16h16v-9M9 15l1-4L19 2l3 3-9 9z"/>',
@@ -26,6 +27,7 @@ function dt(a){return new Date(a.date+'T12:00:00').toLocaleDateString('pt-BR',{d
 function clock(a){return Math.max(1,Math.ceil(a.body.split(/\s+/).length/200))+' min de leitura'}
 const exterior=' target="_blank" rel="noopener noreferrer"'
 const portalName='Studio Lobo Branco'
+const coral={url:'cobrinha-coral/',title:'Cobrinha Coral',category:'Jogo do Studio',platforms:'PC celular',tag:'jogar cobra snake leão Recife',description:'Uma homenagem ao Santa Cruz e aos anos 2000. Escolha entre campo aberto e labirinto.'}
 
 const coverMark='marcas/intervalo/simbolo-escuro.svg'
 function signatureLogo(onLight=false){
@@ -104,7 +106,7 @@ function menu(){
   const light=document.documentElement.dataset.theme==='claro'
   topbar.innerHTML='<div class="wrap bar">'+signatureLogo()+'<nav aria-label="Navegação">'+nav('inicio','Início')+nav('noticias','Notícias')+
   '<button class="navitem '+(current==='editoria'?'active':'')+'" aria-expanded="false" data-action="editorias">Editorias '+ico('down',15)+'</button>'+
-  nav('radar','No radar')+'</nav><div class="tools">'+btn('buscar','Buscar','search')+
+  nav('radar','No radar')+'<a class="navitem play-link" href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" title="Jogar Cobrinha Coral">'+ico('gamepad',20)+'Jogar</a></nav><div class="tools">'+btn('buscar','Buscar','search')+
   '<a class="ico marked '+(current==='salvos'?'active':'')+'" href="#salvos" title="Salvos" aria-label="Salvos">'+ico('mark')+(saved.size?'<b></b>':'')+'</a>'+
   btn('tema',light?'Usar tema escuro':'Usar tema claro',light?'moon':'sun','theme')+
   btn('menu','Abrir menu','menu','hamb')+'</div><div id="drop" hidden></div></div>'
@@ -116,7 +118,7 @@ function drop(kind){
  menuOpen=kind;el.hidden=false;el.className=kind
  const trigger=topbar.querySelector('[data-action="'+kind+'"]')
  trigger.setAttribute('aria-expanded','true')
- el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a><a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button></div><strong>Editorias</strong><div>'+categories()+'</div>':'<div>'+categories()+'</div>'
+ el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a><a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button><a class="play-link" href="'+coral.url+'">'+ico('gamepad',18)+' Jogar Cobrinha Coral</a></div><strong>Editorias</strong><div>'+categories()+'</div>':'<div>'+categories()+'</div>'
  el.style.left=kind==='editorias'?trigger.offsetLeft-10+'px':''
 }
 const shots=[
@@ -150,11 +152,17 @@ function hero(a){
  (a.video?'<a class="action ghost" href="'+esc(a.video)+'"'+exterior+'>'+ico('play',17)+'Ver trailer</a>':'')+'</div></div>'+
  (isSim?'<div class="gallerybar">'+btn('prev','Imagem anterior','left')+'<button class="pages" data-action="fotos" aria-label="Abrir galeria de imagens">'+shots.map((x,i)=>'<i class="'+(i===currentCover?'now':'')+'"></i>').join('')+'</button>'+btn('next','Próxima imagem','right')+'</div>':'')+'</div></article>'
 }
+function studioGame(){
+ return '<section class="wrap studio-game" aria-labelledby="coral-title"><a href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" aria-describedby="coral-desc">'+
+ '<img src="media/cobrinha-coral.jpg" alt="" width="1080" height="600" loading="lazy">'+
+ '<div><span class="game-label">'+ico('gamepad',19)+coral.category+'</span><h2 id="coral-title">'+coral.title+'</h2><p id="coral-desc">'+coral.description+'</p></div>'+
+ '<span class="action primary">'+ico('play',17)+'Jogar agora</span></a></section>'
+}
 function home(){
  const list=approved.filter(x=>x!==headline)
  const updates=list.length?'<section class="wrap section">'+title('Últimas notícias')+list.map(storyCard).join('')+'</section>':''
  const links='<section class="wrap section">'+title('No radar','<a class="more" href="#radar">'+ico('grid',16)+'Ver todos</a>')+radar()+'</section>'
- return (headline?hero(headline):approved.length?'':hero(null))+updates+links
+ return (headline?hero(headline):approved.length?'':hero(null))+updates+studioGame()+links
 }
 function empty(t,d,url,button){
  return '<div class="empty"><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(url?'<a class="action primary" href="#'+url+'">'+esc(button)+'</a>':'')+'</div>'
@@ -259,8 +267,11 @@ function searchPage(){
  const f=$('.searchbox input')
  function change(){
  const t=txt(f.value)
- const items=[...approved,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
- $('.matches').innerHTML=(items.length?items.map(a=>'<a '+(a.id?'href="#materia/'+a.id+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>').join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
+ const items=[...approved,coral,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
+ $('.matches').innerHTML=(items.length?items.map(a=>{
+   if(a===coral)return '<a href="'+coral.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+coral.title+'</a>'
+   return '<a '+(a.id?'href="#materia/'+a.id+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
+ }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
  }
  f.oninput=change;change();f.focus()
 }
