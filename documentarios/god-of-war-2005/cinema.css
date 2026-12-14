@@ -80,7 +80,6 @@ h1 small:before,h1 small:after{content:"";height:1px;margin-inline:.05em;backgro
 .ring svg{width:23px;height:23px}
 .enter:hover .ring,.enter:focus-visible .ring{background:var(--gold);color:#1a110a}
 .by{position:absolute;bottom:clamp(30px,5.45vh,82px);gap:18px;font-size:clamp(12px,.96vw,16px);color:var(--muted)}
-.by i{width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
 .by strong{font-weight:570;color:var(--paper)}
 /* Two documentary passages */
 article{max-width:clamp(430px,37vw,690px);text-shadow:0 2px 16px #0008}

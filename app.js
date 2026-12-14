@@ -4,7 +4,6 @@ const glyphs={
  search:'<circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/>',
  mark:'<path d="M6.8 3h10.4a1.8 1.8 0 0 1 1.8 1.8V22l-7-4.8L5 22V4.8A1.8 1.8 0 0 1 6.8 3Z"/>',
  pen:'<path d="M13 4H4v16h16v-9M9 15l1-4L19 2l3 3-9 9z"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  down:'<path d="m6 9 6 6 6-6"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
  close:'<path d="M5 5l14 14M19 5 5 19"/>',play:'<path fill="currentColor" stroke-width="1.2" d="m6.8 4 13 8-13 8z"/>',
  gallery:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5.5-5.5L4 20"/>',
@@ -24,7 +23,6 @@ function ico(name,size=20){return '<svg width="'+size+'" height="'+size+'" viewB
 function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function txt(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function dt(a){return new Date(a.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).replace(' de ',' ').replace(' de ',' ').replace('.','')}
-function clock(a){return Math.max(1,Math.ceil(a.body.split(/\s+/).length/200))+' min de leitura'}
 const exterior=' target="_blank" rel="noopener noreferrer"'
 const portalName='Studio Lobo Branco'
 const coral={url:'cobrinha-coral/',title:'Cobrinha Coral',category:'Jogo do Studio',platforms:'PC celular',tag:'jogar cobra snake leão Recife',description:'Uma homenagem aos jogos de celular dos anos 2000. Escolha entre campo aberto e labirinto.'}
@@ -35,9 +33,9 @@ function signatureLogo(onLight=false){
  return '<a class="logo signature-mark intervalo" href="#inicio" aria-label="'+portalName+', página inicial"><img src="'+src+'" alt="" fetchpriority="high"></a>'
 }
 
-const docIssue={"url": "documentarios/god-of-war-2005/index.html", "title": "God of War (2005) · Os bastidores de uma lenda", "category": "Documentário interativo · 12 min de leitura", "description": "Do esboço de Kratos em um guardanapo ao duelo com a Hidra, acompanhe a criação do primeiro God of War para PlayStation 2.", "tag": "documentários god of war 2005 gow kratos ps2 playstation 2 santa monica charlie wen"}
+const docIssue={"url": "documentarios/god-of-war-2005/index.html", "title": "God of War (2005) · Os bastidores de uma lenda", "category": "Documentário interativo", "description": "Do esboço de Kratos em um guardanapo ao duelo com a Hidra, acompanhe a criação do primeiro God of War para PlayStation 2.", "tag": "documentários god of war 2005 gow kratos ps2 playstation 2 santa monica charlie wen"}
 const docShelf=document.documentElement.hasAttribute('data-documentarios')?main.innerHTML:''
-const docHome="<section class=\"wrap doc-home\" aria-label=\"Documentários\"><article class=\"doc-card doc-mini\">\n<img src=\"https://staticg.sportskeeda.com/editor/2025/03/2eb86-17426659719672-1920.jpg\" width=\"1920\" height=\"1080\" alt=\"\" loading=\"lazy\">\n<div class=\"doc-info\"><a class=\"doc-label\" href=\"documentarios/index.html\">Documentários <span aria-hidden=\"true\">→</span></a>\n<h2><a href=\"documentarios/god-of-war-2005/index.html\" aria-label=\"God of War (2005) · Os bastidores de uma lenda\" aria-describedby=\"doc-time\">God of War (2005)<span class=\"doc-divider\"> · </span><span class=\"doc-subtitle\">Os bastidores de uma lenda</span></a></h2>\n<small id=\"doc-time\">Documentário interativo<span> · </span><span>12 min de leitura</span></small></div>\n<span class=\"doc-cta\" aria-hidden=\"true\">Ler agora <span>→</span></span></article></section>"
+const docHome="<section class=\"wrap doc-home\" aria-label=\"Documentários\"><article class=\"doc-card doc-mini\">\n<img src=\"https://staticg.sportskeeda.com/editor/2025/03/2eb86-17426659719672-1920.jpg\" width=\"1920\" height=\"1080\" alt=\"\" loading=\"lazy\">\n<div class=\"doc-info\"><a class=\"doc-label\" href=\"documentarios/index.html\">Documentários <span aria-hidden=\"true\">→</span></a>\n<h2><a href=\"documentarios/god-of-war-2005/index.html\" aria-label=\"God of War (2005) · Os bastidores de uma lenda\" aria-describedby=\"doc-format\">God of War (2005)<span class=\"doc-divider\"> · </span><span class=\"doc-subtitle\">Os bastidores de uma lenda</span></a></h2>\n<small id=\"doc-format\">Documentário interativo</small></div>\n<span class=\"doc-cta\" aria-hidden=\"true\">Ler agora <span>→</span></span></article></section>"
 function docNav(mobile=false){
  const state=docShelf?' aria-current="page"':''
  const style=mobile?'doc-link':'navitem doc-link'+(docShelf?' active':'')
@@ -107,7 +105,7 @@ function tell(m){$('#toast').textContent=m;$('#toast').classList.add('on');clear
 function btn(a,label,sym,cls=''){return '<button type="button" class="ico '+cls+'" data-action="'+a+'" aria-label="'+label+'" title="'+label+'">'+ico(sym)+'</button>'}
 function saveBtn(id,cls=''){return btn('salvar:'+id,saved.has(id)?'Remover dos salvos':'Salvar para ler','mark',cls+(saved.has(id)?' saved':''))}
 function title(text,end=''){return '<div class="sectiontop"><h2>'+esc(text)+'</h2>'+end+'</div>'}
-function meta(a){return '<div class="meta">'+ico('calendar',16)+dt(a)+'<i></i>'+ico('clock',16)+clock(a)+(a.platforms?'<span class="platforms">'+esc(a.platforms)+'</span>':'')+'</div>'}
+function meta(a){return '<div class="meta">'+ico('calendar',16)+dt(a)+(a.platforms?'<span class="platforms">'+esc(a.platforms)+'</span>':'')+'</div>'}
 
 function categories(){return data.categories.map(c=>'<a href="#editoria/'+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('')}
 function checkSection(){
