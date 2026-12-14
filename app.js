@@ -55,6 +55,7 @@ function arg(){
  catch{return ''}
 }
 function render(){
+ checkSection()
  const key=route(), item=key==='materia'?approved.find(a=>a.id===arg()):null
  if(location.protocol!=='file:' && location.hash && (item||direct())){
    const dest=new URL(item?item.page:'./'+location.hash, location.href)
@@ -100,6 +101,11 @@ function title(text,end=''){return '<div class="sectiontop"><h2>'+esc(text)+'</h
 function meta(a){return '<div class="meta">'+ico('calendar',16)+dt(a)+'<i></i>'+ico('clock',16)+clock(a)+(a.platforms?'<span class="platforms">'+esc(a.platforms)+'</span>':'')+'</div>'}
 
 function categories(){return data.categories.map(c=>'<a href="#editoria/'+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('')}
+function checkSection(){
+ if(route()==='editoria'&&!data.categories.includes(arg())){
+  history.replaceState(null,'','#noticias')
+ }
+}
 function menu(){
   const current=route()
   const nav=(url,t)=>'<a class="navitem '+(current===url?'active':'')+'" '+(current===url?'aria-current="page" ':'')+'href="#'+url+'">'+t+'</a>'
