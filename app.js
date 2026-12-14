@@ -34,6 +34,15 @@ function signatureLogo(onLight=false){
  const src='marcas/intervalo/assinatura-'+(onLight?'claro':'escuro')+'.svg'
  return '<a class="logo signature-mark intervalo" href="#inicio" aria-label="'+portalName+', página inicial"><img src="'+src+'" alt="" fetchpriority="high"></a>'
 }
+
+const docIssue={"url": "documentarios/god-of-war-2005/index.html", "title": "God of War (2005) · Os bastidores de uma lenda", "category": "Documentário interativo · 12 min de leitura", "description": "Do esboço de Kratos em um guardanapo ao duelo com a Hidra, acompanhe a criação do primeiro God of War para PlayStation 2.", "tag": "documentários god of war 2005 gow kratos ps2 playstation 2 santa monica charlie wen"}
+const docShelf=document.documentElement.hasAttribute('data-documentarios')?main.innerHTML:''
+const docHome="<section class=\"wrap doc-home\" aria-label=\"Documentários\"><article class=\"doc-card doc-mini\">\n<img src=\"https://staticg.sportskeeda.com/editor/2025/03/2eb86-17426659719672-1920.jpg\" width=\"1920\" height=\"1080\" alt=\"\" loading=\"lazy\">\n<div class=\"doc-info\"><a class=\"doc-label\" href=\"documentarios/index.html\">Documentários <span aria-hidden=\"true\">→</span></a>\n<h2><a href=\"documentarios/god-of-war-2005/index.html\" aria-label=\"God of War (2005) · Os bastidores de uma lenda\" aria-describedby=\"doc-time\">God of War (2005)<span class=\"doc-divider\"> · </span><span class=\"doc-subtitle\">Os bastidores de uma lenda</span></a></h2>\n<small id=\"doc-time\">Documentário interativo<span> · </span><span>12 min de leitura</span></small></div>\n<span class=\"doc-cta\" aria-hidden=\"true\">Ler agora <span>→</span></span></article></section>"
+function docNav(mobile=false){
+ const state=docShelf?' aria-current="page"':''
+ const style=mobile?'doc-link':'navitem doc-link'+(docShelf?' active':'')
+ return '<a class="'+style+'"'+state+' href="documentarios/index.html">Documentários</a>'
+}
 const data=JSON.parse(document.getElementById('edicao').textContent)
 const approved=data.articles
 const poeCover='media/path-of-exile-2.jpg'
@@ -49,7 +58,7 @@ function credits(){
 }
 function closeBox(){popup.close();return true}
 const direct=()=>approved.find(a=>location.pathname.endsWith('/'+a.page))
-const route=()=>location.hash.slice(1).split('/')[0]||(direct()?'materia':'inicio')
+const route=()=>docShelf?'documentarios':location.hash.slice(1).split('/')[0]||(direct()?'materia':'inicio')
 function arg(){
  try{return location.hash?decodeURIComponent(location.hash.split('/')[1]||''):(direct()?.id||'')}
  catch{return ''}
@@ -62,7 +71,7 @@ function render(){
    history.replaceState(null,'',dest)
  }
  menuOpen='';menu()
- const pages={inicio:home,autor:authorPage,noticias:collection,editoria:collection,salvos:collection,radar:collection,materia:()=>article(item)}
+ const pages={documentarios:()=>docShelf,inicio:home,autor:authorPage,noticias:collection,editoria:collection,salvos:collection,radar:collection,materia:()=>article(item)}
  main.innerHTML=Object.hasOwn(pages,key)?pages[key]():home()
  document.querySelector('meta[name="author"]')?.remove()
  if(main.querySelector('.story,.author-header')){
@@ -71,7 +80,7 @@ function render(){
  }
  document.title=key==='inicio'?portalName+' · Jornal de games':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
  const canonical=document.querySelector('link[rel=canonical]')
- if(canonical)canonical.href=new URL(item?item.page:'./',location.href)
+ if(canonical&&!docShelf)canonical.href=new URL(item?item.page:'./',location.href)
 }
 function refresh(){
  clearTimeout(expiryTimer)
@@ -112,7 +121,7 @@ function menu(){
   const light=document.documentElement.dataset.theme==='claro'
   topbar.innerHTML='<div class="wrap bar">'+signatureLogo()+'<nav aria-label="Navegação">'+nav('inicio','Início')+nav('noticias','Notícias')+
   '<button class="navitem '+(current==='editoria'?'active':'')+'" aria-expanded="false" data-action="editorias">Editorias '+ico('down',15)+'</button>'+
-  nav('radar','No radar')+'<a class="navitem play-link" href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" title="Jogar Cobrinha Coral">'+ico('gamepad',20)+'Jogar</a></nav><div class="tools">'+btn('buscar','Buscar','search')+
+  docNav()+nav('radar','No radar')+'<a class="navitem play-link" href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" title="Jogar Cobrinha Coral">'+ico('gamepad',20)+'Jogar</a></nav><div class="tools">'+btn('buscar','Buscar','search')+
   '<a class="ico marked '+(current==='salvos'?'active':'')+'" href="#salvos" title="Salvos" aria-label="Salvos">'+ico('mark')+(saved.size?'<b></b>':'')+'</a>'+
   btn('tema',light?'Usar tema escuro':'Usar tema claro',light?'moon':'sun','theme')+
   btn('menu','Abrir menu','menu','hamb')+'</div><div id="drop" hidden></div></div>'
@@ -124,7 +133,7 @@ function drop(kind){
  menuOpen=kind;el.hidden=false;el.className=kind
  const trigger=topbar.querySelector('[data-action="'+kind+'"]')
  trigger.setAttribute('aria-expanded','true')
- el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a><a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button><a class="play-link" href="'+coral.url+'">'+ico('gamepad',18)+' Jogar Cobrinha Coral</a></div><strong>Editorias</strong><div>'+categories()+'</div>':'<div>'+categories()+'</div>'
+ el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a>'+docNav(true)+'<a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button><a class="play-link" href="'+coral.url+'">'+ico('gamepad',18)+' Jogar Cobrinha Coral</a></div><strong>Editorias</strong><div>'+categories()+'</div>':'<div>'+categories()+'</div>'
  el.style.left=kind==='editorias'?trigger.offsetLeft-10+'px':''
 }
 const shots=[
@@ -168,7 +177,7 @@ function home(){
  const list=approved.filter(x=>x!==headline)
  const updates=list.length?'<section class="wrap section">'+title('Últimas notícias')+list.map(storyCard).join('')+'</section>':''
  const links='<section class="wrap section">'+title('No radar','<a class="more" href="#radar">'+ico('grid',16)+'Ver todos</a>')+radar()+'</section>'
- return (headline?hero(headline):approved.length?'':hero(null))+updates+studioGame()+links
+ return (headline?hero(headline):approved.length?'':hero(null))+updates+studioGame()+docHome+links
 }
 function empty(t,d,url,button){
  return '<div class="empty"><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(url?'<a class="action primary" href="#'+url+'">'+esc(button)+'</a>':'')+'</div>'
@@ -273,8 +282,9 @@ function searchPage(){
  const f=$('.searchbox input')
  function change(){
  const t=txt(f.value)
- const items=[...approved,coral,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
+ const items=[...approved,coral,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
  $('.matches').innerHTML=(items.length?items.map(a=>{
+   if(a===docIssue)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(a===coral)return '<a href="'+coral.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+coral.title+'</a>'
    return '<a '+(a.id?'href="#materia/'+a.id+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
  }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
