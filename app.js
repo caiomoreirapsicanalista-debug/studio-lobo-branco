@@ -27,7 +27,7 @@ function dt(a){return new Date(a.date+'T12:00:00').toLocaleDateString('pt-BR',{d
 function clock(a){return Math.max(1,Math.ceil(a.body.split(/\s+/).length/200))+' min de leitura'}
 const exterior=' target="_blank" rel="noopener noreferrer"'
 const portalName='Studio Lobo Branco'
-const coral={url:'cobrinha-coral/',title:'Cobrinha Coral',category:'Jogo do Studio',platforms:'PC celular',tag:'jogar cobra snake leão Recife',description:'Uma homenagem ao Santa Cruz e aos anos 2000. Escolha entre campo aberto e labirinto.'}
+const coral={url:'cobrinha-coral/',title:'Cobrinha Coral',category:'Jogo do Studio',platforms:'PC celular',tag:'jogar cobra snake leão Recife',description:'Uma homenagem aos jogos de celular dos anos 2000. Escolha entre campo aberto e labirinto.'}
 
 const coverMark='marcas/intervalo/simbolo-escuro.svg'
 function signatureLogo(onLight=false){
@@ -154,7 +154,7 @@ function hero(a){
 }
 function studioGame(){
  return '<section class="wrap studio-game" aria-labelledby="coral-title"><a href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" aria-describedby="coral-desc">'+
- '<img src="media/cobrinha-coral.jpg" alt="" width="1080" height="600" loading="lazy">'+
+ '<img src="media/cobrinha-coral.jpg?v=2" alt="" width="1080" height="600" loading="lazy">'+
  '<div><span class="game-label">'+ico('gamepad',19)+coral.category+'</span><h2 id="coral-title">'+coral.title+'</h2><p id="coral-desc">'+coral.description+'</p></div>'+
  '<span class="action primary">'+ico('play',17)+'Jogar agora</span></a></section>'
 }
