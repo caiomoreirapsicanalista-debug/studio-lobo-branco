@@ -56,8 +56,9 @@ function credits(){
 }
 function closeBox(){popup.close();return true}
 const direct=()=>approved.find(a=>location.pathname.endsWith('/'+a.page))
-const route=()=>docShelf?'documentarios':location.hash.slice(1).split('/')[0]||(direct()?'materia':'inicio')
+const route=()=>docShelf?'documentarios':(astroHash()?'materia':location.hash.slice(1).split('/')[0])||(direct()?'materia':'inicio')
 function arg(){
+ if(astroHash())return direct().id;
  try{return location.hash?decodeURIComponent(location.hash.split('/')[1]||''):(direct()?.id||'')}
  catch{return ''}
 }
@@ -220,11 +221,175 @@ function montarTouchdown(root, item) {
 }
 
 let sairDeTouchdown;
+// O índice, os planetas e os endereços compartilhados usam os mesmos títulos.
+const astroPage = 'astro-bot-ps-plus-extra-deluxe-ps5.html';
+const astroTopics = ['como-baixar','ape-escape'];
+const astroHash = () => direct()?.page === astroPage &&
+  ['mapa-astro',...astroTopics].includes(location.hash.slice(1));
+
+function montarOrbita(root, item) {
+  if (item?.page !== astroPage) return;
+  const article = root.querySelector('.story');
+  const header = article?.querySelector('header');
+  const headings = [...article.querySelectorAll('.prose > h2')];
+  const photo = article.querySelector('figure.story-image');
+  const credit = photo?.nextElementSibling;
+  const rescue = headings[1]?.nextElementSibling;
+  if (headings.length !== 2 || !headings[0].textContent.includes('Como baixar') ||
+      !headings[1].textContent.includes('Ape Escape') || rescue?.tagName !== 'P' ||
+      credit?.tagName !== 'SMALL' || !header) return;
+
+  article.classList.add('astro-story');
+  headings.forEach((h,i) => {h.id=astroTopics[i]; h.tabIndex=-1});
+  const figcaption = document.createElement('figcaption');
+  const img = photo.querySelector('img');
+  img.width=2048; img.height=1152;
+  photo.className='astro-art';
+  credit.textContent=item.credit;
+  figcaption.append(item.caption,credit);
+  photo.append(figcaption);
+  rescue.after(photo);
+  header.insertAdjacentHTML('afterend', "<div class=\"astro-flight\">\n  <a class=\"astro-skip\" href=\"#mapa-astro\">Ir ao mapa\n    <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M10 3v13m-6-6 6 6 6-6\"/></svg>\n  </a>\n  <nav class=\"astro-map\" id=\"mapa-astro\" aria-label=\"Mapa da matéria\" tabindex=\"-1\">\n    <div class=\"astro-field\" aria-hidden=\"true\">\n      <div class=\"astro-sky\"></div>\n      <div class=\"astro-stars\"></div>\n      <div class=\"astro-horizon\"></div>\n      <svg class=\"astro-course\" viewBox=\"0 0 1000 440\" preserveAspectRatio=\"none\" fill=\"none\">\n        <path d=\"M-40 316 C 130 330 58 114 248 146 S 494 342 718 193 S 911 139 1045 62\" stroke=\"#c0eaff\" stroke-width=\"2.4\" stroke-dasharray=\"2 9\" stroke-linecap=\"round\"/>\n      </svg>\n      <div class=\"astro-world astro-blue\"><i></i><b></b><i></i></div>\n      <div class=\"astro-world astro-gold\"><i></i><b></b><i></i></div>\n      <div class=\"astro-comet\">\n        <svg viewBox=\"0 0 400 160\" fill=\"none\">\n          <defs><linearGradient id=\"astro-tail\"><stop stop-color=\"#4ecaff\" stop-opacity=\"0\"/><stop offset=\"0.84\" stop-color=\"#7ffaff\"/><stop offset=\"1\" stop-color=\"white\"/></linearGradient></defs>\n          <path d=\"M0 163 Q153 16 360 45 Q153 11 0 163\" fill=\"url(#astro-tail)\"/>\n          <path d=\"M45 131 Q165 8 360 45 M85 113 Q208 28 360 45\" stroke=\"url(#astro-tail)\" opacity=\".64\"/>\n        </svg>\n      </div>\n    </div>\n    <span class=\"astro-hint\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"7.4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"12\" ry=\"3\" transform=\"rotate(-32 12 12)\"/></svg><span>Mapa da matéria</span></span>\n    <a href=\"#como-baixar\" class=\"astro-destination\" aria-label=\"Como baixar Astro Bot no PS5\">\n      <span>Como baixar <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M2 10h15m-6-6 6 6-6 6\"/></svg></span>\n    </a>\n    <a href=\"#ape-escape\" class=\"astro-destination\" aria-label=\"Ape Escape na campanha de Astro Bot\">\n      <span>Ape Escape <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M2 10h15m-6-6 6 6-6 6\"/></svg></span>\n    </a>\n  </nav>\n</div>");
+  const flight = article.querySelector('.astro-flight');
+  const map = flight.querySelector('.astro-map');
+  const skip = flight.querySelector('.astro-skip');
+  header.querySelector('.byline .meta')?.append(skip);
+  const hint = map.querySelector('.astro-hint span');
+  const links = [...map.querySelectorAll('a')];
+  const field = map.querySelector('.astro-field');
+  const parts = name => field.querySelector('.astro-'+name);
+  const [sky,stars,horizon,blue,gold,comet,course] =
+    ['sky','stars','horizon','blue','gold','comet','course'].map(parts);
+  const rings = [blue,gold].map(planet=>[...planet.querySelectorAll('i')]);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new AbortController();
+  const signal = events.signal;
+  let frame=0, observer, zoom, last=-1, origin=0, stop=0;
+  const ease = t => t*t*(3-2*t);
+  const clamp = t => Math.max(0,Math.min(1,t));
+  for(let i=0;i<28;i++) {
+    const star = document.createElement('i');
+    star.style.cssText='left:'+((7+i*37.31)%100)+'%;top:'+((5+i*i*18.3)%100)+'%;opacity:'+(0.57+.4*Math.sin(i*24));
+    stars.append(star);
+  }
+
+  // Toda a viagem acompanha a rolagem nativa, inclusive no sentido inverso.
+  function paint(){
+    frame=0;
+    const raw = motion.matches || !origin ? 1 : clamp((origin-map.getBoundingClientRect().top)/(origin-stop));
+    if(raw===last) return;
+    last=raw;
+    const p=ease(raw), away=1-p, arc=Math.sin(p*Math.PI);
+    const compact=map.clientWidth<540;
+    const arrived = raw>=.99;
+    if (map.classList.contains('in-flight')===arrived) {
+      map.classList.toggle('in-flight',!arrived);
+      hint.textContent=arrived?'Mapa da matéria':'Role para viajar';
+    }
+    const transform=(node,x,y,scale=1)=>node.style.transform='translate3d('+x+'%,'+y+'%,0) scale('+scale+')';
+    transform(sky,4-8*p,2*p-1);
+    transform(stars,8-16*p,3*p-1.5);
+    transform(horizon,0,p*26);
+    horizon.style.opacity=clamp(1-p*1.9);
+    comet.style.opacity=clamp(away*3.5);
+    transform(comet,116*p,arc*100-47*p,1+arc*.75);
+    course.style.opacity=ease(clamp((p-.48)/.52));
+    transform(blue,-48*away-79*arc,-21*away-64*arc,1-.59*away+.24*arc);
+    transform(gold,-19*away+102*arc,-15*away+48*arc,1+(compact ? .44 : .30)*away+1.22*arc);
+    rings.forEach((pair,i)=>pair.forEach(r=>r.style.opacity=i?away:p));
+  }
+  function schedule(){
+    if (!frame && !motion.matches) frame=requestAnimationFrame(paint);
+  }
+  function measure(){
+    const start=map.getBoundingClientRect().top+scrollY;
+    stop=Math.min(start*.46,innerHeight*.16);
+    origin=Math.min(start,innerHeight*.77);
+    last=-1;
+    if(frame)cancelAnimationFrame(frame);
+    paint();
+  }
+  function select(id) {
+    links.forEach((a,i)=>{
+      if(astroTopics[i]===id) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function focusOn(node, behavior) {
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start',behavior});
+  }
+  function pointTo(id) {
+    // O modo file: também permite abrir a edição pelo índice dentro da pasta.
+    if(direct()?.page===astroPage && location.hash!=='#'+id)
+      history.pushState(null,'','#'+id);
+    select(id);
+  }
+  function internal(event){
+    return event.button===0 && !event.altKey && !event.shiftKey && !event.ctrlKey && !event.metaKey;
+  }
+
+  skip.addEventListener('click',event=>{
+    if (!internal(event))return;
+    event.preventDefault();
+    pointTo(map.id);
+    focusOn(map,'instant');
+    measure();
+  },{signal});
+  links.forEach((link,i)=>link.addEventListener('click',event=>{
+    if (!internal(event))return;
+    event.preventDefault();
+    const dest=headings[i];
+    const moving=!motion.matches;
+    zoom?.cancel();
+    if(moving && field.animate){
+      const x=i?74:26, y=i?44:35;
+      field.style.transformOrigin=x+'% '+y+'%';
+      for (const label of [...links,hint])
+        label.animate([{opacity:1},{opacity:0,offset:.22},{opacity:0,offset:.91},{opacity:1}],475);
+      zoom=field.animate([
+        {transform:'scale(1)',offset:0},
+        {transform:'translate('+(50-x)+'%,'+(50-y)+'%) scale(2.9)',offset:.89},
+        {transform:'translate('+(50-x)+'%,'+(50-y)+'%) scale(3.15)',offset:1}
+      ],{duration:475,easing:'cubic-bezier(.17,.65,.38,1)'});
+    }
+    pointTo(dest.id);
+    focusOn(dest,moving?'smooth':'instant');
+  },{signal}));
+
+  const opts={passive:true,signal};
+  addEventListener('scroll',schedule,opts);
+  addEventListener('resize',measure,opts);
+  addEventListener('pageshow',measure,opts);
+  motion.addEventListener('change',()=>{zoom?.cancel();measure()},{signal});
+  if('ResizeObserver' in window){
+    observer=new ResizeObserver(measure);
+    for(const el of [document.body,header,map])observer.observe(el);
+  }
+  const place = () => {
+    const hash=location.hash.slice(1);
+    select(hash);
+    if(astroHash()) {
+      focusOn(document.getElementById(hash),'instant');
+      measure();
+    }
+  };
+  addEventListener('hashchange',place,{signal});
+  measure();
+  if (astroHash()) {
+    place();
+    document.fonts.ready.then(()=>{if(!signal.aborted && astroHash())place()});
+  }
+  return ()=>{events.abort();cancelAnimationFrame(frame);observer?.disconnect();zoom?.cancel()};
+}
+
+let sairDaOrbita;
 function render(){
+ sairDaOrbita?.();sairDaOrbita=undefined;
  sairDeTouchdown?.();sairDeTouchdown=undefined;
  checkSection()
  const key=route(), item=key==='materia'?approved.find(a=>a.id===arg()):null
- if(location.protocol!=='file:' && location.hash && (item||direct())){
+ if(location.protocol!=='file:' && location.hash && !astroHash() && (item||direct())){
    const dest=new URL(item?item.page:'./'+location.hash, location.href)
    history.replaceState(null,'',dest)
  }
@@ -235,6 +400,7 @@ function render(){
  if(main.querySelector('.story,.author-header')){
   const m=document.createElement('meta');m.name='author';m.content=authorInfo.name;document.head.append(m)
   articleIndex()
+  sairDaOrbita=montarOrbita(main, item);
   sairDeTouchdown=montarTouchdown(main, item);
  }
  document.title=key==='inicio'?portalName+' · Jornal de games':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
@@ -506,6 +672,7 @@ window.addEventListener('keydown',e=>{
  if((popup.open?popup.className==='photos':!!$('.gallerybar'))&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)
 })
 window.addEventListener('hashchange',e=>{
+ if(astroHash() && main.querySelector('.astro-story'))return;
  if(popup.open&&!closeBox()){history.replaceState(null,'',e.oldURL);return}
  window.scrollTo(0,0);filter='Tudo';currentCover=0;refresh()
 })

@@ -578,3 +578,115 @@ html[data-theme=claro] .td-story{--td-dot:#00589d}
   .td-story .td-sticky,.td-story .td-title,.td-story .td-beach{position:static;opacity:1;transform:none;height:auto;min-height:0;padding:0;color:black;width:auto}
   .td-story .td-scene{background:none}
 }
+
+/* O mapa permanece acessível como dois links mesmo sem JavaScript. */
+.astro-story > header{max-width:none}
+.astro-story > header h1{max-width:1020px;text-wrap:balance}
+.astro-story > header p{max-width:none;margin-bottom:19px;text-wrap:pretty}
+.astro-story .byline{margin-bottom:18px}
+.astro-story .byline .meta{flex:1 1 auto;padding-block:0;row-gap:3px}
+.astro-story .byline .platforms{width:auto;border-left:1px solid var(--line);padding-left:10px;margin-left:3px}
+@media(min-width:741px){
+ .astro-story{padding-top:24px}
+ .astro-story .crumb{margin-bottom:18px}
+ .astro-story > header h1{font-size:clamp(42px,4.2vw,58px);margin:9px 0 14px}
+ .astro-story > header p{font-size:clamp(18px,1.44vw,20px);margin-bottom:18px}
+}
+@media(min-width:741px) and (max-width:1100px){
+ .astro-story .byline>.meta{order:0;width:auto;padding-inline-start:14px;border-left:1px solid var(--line)}
+}
+.astro-flight{position:relative;isolation:isolate}
+.astro-skip,.astro-hint,.astro-destination span{display:inline-flex;align-items:center;gap:9px;font-weight:650}
+.astro-flight svg{display:block}
+.astro-skip{margin-inline-start:auto;color:var(--accent);min-height:44px;font-size:14px}
+.astro-skip svg,.astro-destination svg{width:17px;height:17px}
+.astro-skip:hover{text-decoration:underline;text-underline-offset:4px}
+.astro-map{position:relative;display:block;isolation:isolate;overflow:hidden;container-type:inline-size;width:100%;border-radius:var(--radius);color:white;background:#091738;aspect-ratio:2.38;scroll-margin-top:clamp(20px,9svh,112px);outline:none}
+.astro-map:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.astro-field,.astro-sky,.astro-stars,.astro-course,.astro-map::after{position:absolute;inset:0;pointer-events:none}
+.astro-field{isolation:isolate}
+.astro-sky{inset:-6% -6%;background:#07122a url(media/astro/nebulosa.webp) center center/cover no-repeat}
+.astro-stars{inset:-2% -11%}
+.astro-stars i{position:absolute;display:block;width:clamp(1px,.22cqw,3px);aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 7px 1px #96e1ff}
+.astro-stars i::before,.astro-stars i::after{content:"";position:absolute;inset:-310% 24%;background:linear-gradient(transparent,#c0f8ff,transparent)}
+.astro-stars i::after{transform:rotate(90deg)}
+.astro-course{width:100%;height:100%;filter:drop-shadow(0 0 4px #55c7ff)}
+.astro-map::after{content:"";box-shadow:inset 0 0 0 1px #83c3ff2b,inset 0 0 50px #0305183d;border-radius:inherit}
+.astro-horizon{position:absolute;top:80%;left:-50%;width:162%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#02081e 60%,#07143b 66%,#0c439a 68%,#039dea 69.74%,#6ce5ff 70.26%,white 70.61%);
+  box-shadow:0 -1px 6px 1px white,0 -5px 18px 4px #68f4ff,0 -12px 38px 16px #03a1ff,0 -18px 90px 26px #0c54ff;opacity:0}
+.astro-horizon::before{content:"";position:absolute;left:41%;top:0;width:16%;aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(#fff 0%,#bdffff 3%,#63dbff80 17%,transparent 61%);mix-blend-mode:screen}
+.astro-world{position:absolute;translate:-50% -50%;aspect-ratio:1;isolation:isolate}
+.astro-world b,.astro-world i{position:absolute;display:block}
+.astro-blue{left:26%;top:36%;width:20%;--ice:#b8f8ff;--ring:#359fff;--tilt:-19deg}
+.astro-gold{left:74%;top:45%;width:21%;--ice:#ffeabc;--ring:#ff8e6c;--tilt:-21deg}
+.astro-world b{inset:-5%;background:center center/contain no-repeat}
+.astro-blue b{background-image:url(media/astro/azul.webp)}
+.astro-gold b{background-image:url(media/astro/ambar.webp)}
+.astro-world i{inset:30% -44%;transform:rotate(var(--tilt));border-radius:50%;
+  background:radial-gradient(ellipse closest-side,transparent 62%,var(--ring) 64%,transparent 65%,#fff9 66%,transparent 67%,var(--ice) 69%,transparent 69.7%,var(--ring) 72%,var(--ice) 77%,transparent 78.4%,transparent 80%,#fff 81%,var(--ice) 83.5%,transparent 84.5%,#ffffffac 86%,transparent 87.6%,var(--ice) 89%,transparent 90%,transparent 94%,var(--ring) 95%,var(--ice) 95.5%,transparent 97%);
+  filter:drop-shadow(0 0 .4cqw var(--ring))}
+.astro-world i:first-child{clip-path:inset(0 0 49.8% 0)}
+.astro-world i:last-child{clip-path:inset(50% 0 0 0)}
+.astro-gold i{opacity:0}
+.astro-comet{position:absolute;top:40%;left:42%;width:41%;translate:-90% -28.125%;opacity:0;filter:drop-shadow(0 0 5px #6bbcff)}
+.astro-comet svg{width:100%}
+.astro-comet::before{content:"";position:absolute;width:20%;aspect-ratio:1;top:28.125%;left:90%;transform:translate(-50%,-50%);background:radial-gradient(#fff 0 6%,#b2fbff 9%,#61e6ff88 17%,#2d72ff30 41%,transparent 70%)}
+.astro-hint{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,2.55cqw,29px);padding-top:7%;background:radial-gradient(ellipse 37% 90% at 0 100%,#010922de 18%,transparent 100%),linear-gradient(transparent,#030821c9);color:#f1fbff;font-size:clamp(12px,1.24cqw,14px);letter-spacing:.02em;pointer-events:none;text-shadow:0 1px 4px #030821}
+.astro-hint svg{width:21px;height:21px}
+.astro-destination{display:flex;align-items:end;justify-content:center;position:absolute;top:6%;bottom:24%;left:4%;width:44%;border-radius:25%;color:white;outline:none}
+.astro-destination:last-child{left:52%;top:15%;bottom:14%}
+.astro-destination span{border-radius:30px;font-size:clamp(13px,1.47cqw,17px);letter-spacing:-.015em;padding:0 clamp(13px,1.65cqw,22px);min-height:44px;color:#fff;background:#071b40f7;border:1px solid #97def6;box-shadow:0 5px 20px #0204206b;transition:color .16s,background-color .16s}
+.astro-destination:hover span,.astro-destination:focus-visible span,.astro-destination[aria-current] span{color:#061633;background:#dff9ff}
+.astro-destination:focus-visible span{outline:3px solid white;outline-offset:5px}
+.astro-destination:focus-visible,.astro-destination:focus{outline:none}
+.astro-map.in-flight .astro-destination{visibility:hidden}
+.astro-story .prose h2[id]{scroll-margin-top:clamp(32px,8svh,84px)}
+.astro-story .prose h2[id]:focus{outline:none}
+.astro-story .prose h2[id]:focus-visible{outline:3px solid var(--focus);outline-offset:6px}
+.astro-story .prose h2[id]:target{box-shadow:-4px 0 var(--signal);padding-inline-start:12px}
+.astro-story .crumb a[href="#noticias"]{color:var(--accent)}
+body:has(.astro-story) #top a[href="#noticias"]{color:var(--blue-300)}
+body:has(.astro-story) #top .navitem[href="#noticias"]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--signal);border-radius:3px 3px 0 0}
+.astro-art{margin:0 0 1.5em}
+.astro-art img{border-radius:var(--radius);width:100%;height:auto;aspect-ratio:16/9;background:var(--surface)}
+.astro-art figcaption{margin-top:10px;color:var(--muted);font-size:14px;letter-spacing:0;line-height:1.5}
+.astro-art figcaption small{margin-top:4px;font-size:13px}
+.astro-story>.prose{margin:34px 0;max-width:710px}
+.astro-flight>.astro-skip{margin-bottom:6px}
+@media(max-width:980px){
+ .astro-map{aspect-ratio:2.04}
+ .astro-blue{width:21%}.astro-gold{width:22%}
+}
+@media(max-width:740px){
+ .astro-story{padding-top:20px}
+ .astro-story .crumb{margin-bottom:16px}
+ .astro-story header h1{font-size:clamp(31px,8.2vw,44px);margin:9px 0 12px}
+ .astro-story > header p{margin:0 0 16px;font-size:17px;line-height:1.4}
+ .astro-story .byline{margin-bottom:7px;row-gap:6px}
+ .astro-skip{font-size:13px}
+ .astro-map{aspect-ratio:1.55}
+ .astro-blue{width:24%;top:34%}.astro-gold{width:25%;top:43%}
+ .astro-hint{padding:12px 15px;padding-top:13%;gap:6px}
+ .astro-hint svg{width:16px;height:16px}
+ .astro-destination{bottom:27%}.astro-destination:last-child{bottom:18%}
+ .astro-destination span{gap:6px;padding-inline:12px;min-height:39px}
+ .astro-story .story-index{margin-top:20px}
+ .astro-story .article-grid{margin-top:24px}
+}
+@media(max-width:500px){
+ .astro-map{aspect-ratio:1.28;min-height:232px}
+ .astro-blue{width:25%}.astro-gold{width:27%}
+ .astro-destination{bottom:30%}.astro-destination:last-child{bottom:21%}
+ .astro-horizon{width:205%;left:-75%}
+ .astro-destination span{padding-inline:10px;font-size:13px}
+ .astro-destination svg{width:15px;height:15px}
+}
+@media(max-width:355px){
+ .astro-destination span{gap:3px;padding-inline:8px;font-size:12px}
+ .astro-destination svg{width:14px}
+}
+@media print{
+ .astro-flight,.astro-story .story-index{display:none}
+ .astro-art{break-inside:avoid}
+}
