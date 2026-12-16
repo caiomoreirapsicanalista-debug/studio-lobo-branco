@@ -1,3 +1,68 @@
+// Só as matérias de serviço têm atalhos. Os fragmentos antigos de Astro Bot continuam válidos.
+const destinosDaNoticia = {
+ '04': [['como-baixar','Como baixar'],['ape-escape','Fase de Ape Escape']],
+ '03': [['campanha','Novas metas'],['firefight','Jogo em grupo']]
+}
+function atalhoAtual(){
+ const id=direct()?.id
+ if(!id || !location.hash)return ''
+ const hash=location.hash.slice(1)
+ if(id==='04'&&hash==='mapa-astro')return 'atalhos-noticia'
+ return destinosDaNoticia[id]?.some(([key])=>key===hash)?hash:''
+}
+function mostrarTopico(){
+ const alvo=document.getElementById(atalhoAtual())
+ if(!alvo)return
+ alvo.focus({preventScroll:true})
+ alvo.scrollIntoView({behavior:'instant',block:'start'})
+}
+function prepararAtalhos(item){
+ const atalhos=destinosDaNoticia[item?.id]
+ if(!atalhos)return
+ const headings=main.querySelectorAll('.story .prose>h2')
+ if(headings.length<atalhos.length)return
+ const menu=document.createElement('nav')
+ menu.id='atalhos-noticia'
+ menu.className='quick-links'
+ menu.tabIndex=-1
+ menu.setAttribute('aria-label','Atalhos da notícia')
+ for(const [index,[id,nome]] of atalhos.entries()){
+  const link=document.createElement('a')
+  link.href='#'+id
+  link.innerHTML=nome+' '+ico('down',16)
+  headings[index].id=id
+  headings[index].tabIndex=-1
+  link.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+   event.preventDefault()
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+   mostrarTopico()
+  })
+  menu.append(link)
+ }
+ main.querySelector('.story header').append(menu)
+ if(atalhoAtual()&&!history.state?.retorno)document.fonts.ready.then(mostrarTopico)
+}
+// A posição visual da recomendação independe da altura das imagens e da fonte no retorno.
+document.addEventListener('click',e=>{
+ const a=e.target.closest?.('.continue-link')
+ if(!a||e.button||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return
+ history.replaceState({...history.state,retorno:{url:location.href,top:a.getBoundingClientRect().top}},'')
+})
+window.addEventListener('pageshow',()=>{
+ const saved=history.state?.retorno
+ if(!saved||saved.url!==location.href)return
+ document.fonts.ready.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const a=document.querySelector('.continue-link')
+  if(a&&location.href===saved.url){
+   a.focus({preventScroll:true})
+   scrollBy({top:a.getBoundingClientRect().top-saved.top,behavior:'instant'})
+   const {retorno,...resto}=history.state||{}
+   history.replaceState(resto,'')
+  }
+ })))
+})
+
 const $=s=>document.querySelector(s), main=$('#conteudo'), topbar=$('#top'), popup=$('#dialog')
 const glyphs={
  gamepad:'<path d="M8 5h8c2.5 0 3.8 1.7 4.4 4.4l1.5 7.2c.6 3-2.4 4.2-4.2 2.1L15.3 16H8.7l-2.4 2.7c-1.8 2.1-4.8.9-4.2-2.1l1.5-7.2C4.2 6.7 5.5 5 8 5Z"/><path d="M6.2 10.5h4m-2-2v4m6.1-1.1h.1m2.6-2h.1"/>',
@@ -35,7 +100,7 @@ function signatureLogo(onLight=false){
 
 const docIssue={"url": "documentarios/god-of-war-2005/index.html", "title": "God of War (2005) · Os bastidores de uma lenda", "category": "Documentário interativo", "description": "Do esboço de Kratos em um guardanapo ao duelo com a Hidra, acompanhe a criação do primeiro God of War para PlayStation 2.", "tag": "documentários god of war 2005 gow kratos ps2 playstation 2 santa monica charlie wen"}
 const docShelf=document.documentElement.hasAttribute('data-documentarios')?main.innerHTML:''
-const docHome="<section class=\"wrap doc-home\" aria-label=\"Documentários\"><article class=\"doc-card doc-mini\">\n<img src=\"https://staticg.sportskeeda.com/editor/2025/03/2eb86-17426659719672-1920.jpg\" width=\"1920\" height=\"1080\" alt=\"\" loading=\"lazy\">\n<div class=\"doc-info\"><a class=\"doc-label\" href=\"documentarios/index.html\">Documentários <span aria-hidden=\"true\">→</span></a>\n<h2><a href=\"documentarios/god-of-war-2005/index.html\" aria-label=\"God of War (2005) · Os bastidores de uma lenda\" aria-describedby=\"doc-format\">God of War (2005)<span class=\"doc-divider\"> · </span><span class=\"doc-subtitle\">Os bastidores de uma lenda</span></a></h2>\n<small id=\"doc-format\">Documentário interativo</small></div>\n<span class=\"doc-cta\" aria-hidden=\"true\">Ler agora <span>→</span></span></article></section>"
+const docHome="<section class=\"wrap doc-home\" aria-label=\"Documentários\"><article class=\"doc-card doc-mini\">\n<img src=\"https://staticg.sportskeeda.com/editor/2025/03/2eb86-17426659719672-1920.jpg\" width=\"1920\" height=\"1080\" alt=\"\" loading=\"eager\">\n<div class=\"doc-info\"><a class=\"doc-label\" href=\"documentarios/index.html\">Documentários <span aria-hidden=\"true\">→</span></a>\n<h2><a href=\"documentarios/god-of-war-2005/index.html\" aria-label=\"God of War (2005) · Os bastidores de uma lenda\" aria-describedby=\"doc-format\">God of War (2005)<span class=\"doc-divider\"> · </span><span class=\"doc-subtitle\">Os bastidores de uma lenda</span></a></h2>\n<small id=\"doc-format\">Documentário interativo</small></div>\n<span class=\"doc-cta\" aria-hidden=\"true\">Ler especial <span>→</span></span></article></section>"
 function docNav(mobile=false){
  const state=docShelf?' aria-current="page"':''
  const style=mobile?'doc-link':'navitem doc-link'+(docShelf?' active':'')
@@ -55,341 +120,19 @@ function credits(){
  '<p>Suas preferências de tema e leitura ficam neste navegador. O portal carrega algumas imagens diretamente dos sites de origem.</p></div>')
 }
 function closeBox(){popup.close();return true}
+const schemaNoticia=document.querySelector('script[type="application/ld+json"]')
+const enderecoOriginal=document.querySelector('link[rel=canonical]')?.href
 const direct=()=>approved.find(a=>location.pathname.endsWith('/'+a.page))
-const route=()=>docShelf?'documentarios':(astroHash()?'materia':location.hash.slice(1).split('/')[0])||(direct()?'materia':'inicio')
+const route=()=>docShelf?'documentarios':atalhoAtual()?'materia':location.hash.slice(1).split('/')[0]||(direct()?'materia':'inicio')
 function arg(){
- if(astroHash())return direct().id;
+ if(atalhoAtual())return direct().id;
  try{return location.hash?decodeURIComponent(location.hash.split('/')[1]||''):(direct()?.id||'')}
  catch{return ''}
 }
-// Este módulo é montado junto ao leitor, que também troca de matéria sem recarregar a janela.
-function montarTouchdown(root, item) {
-  if (item?.page !== 'halo-campaign-evolved-firefight-atualizacao.html') return;
-  const story = root.querySelector('article.story');
-  const header = story?.querySelector(':scope > header');
-  const title = header?.querySelector('h1');
-  const kicker = header?.querySelector('.eyebrow');
-  const prose = story?.querySelector('.prose');
-  const crumb = story?.querySelector('.crumb');
-  const figure = story?.querySelector('figure.story-image');
-  const credit = figure?.nextElementSibling;
-  const trailer = prose?.querySelector('.trailer');
-  if (!title || !kicker || !prose || !crumb) return;
-
-  const sticky = document.createElement('div');
-  sticky.className = 'td-sticky';
-  sticky.innerHTML = `
-    <div class="td-scene">
-      <div class="td-beach">
-        <picture aria-hidden="true">
-          <source media="(max-width: 720px)" srcset="media/halo/praia-vertical.webp">
-          <img fetchpriority="high" src="media/halo/praia.webp" alt="">
-        </picture>
-        <svg class="td-birds" viewBox="0 0 140 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M2 9q6 0 9 6 0-6 8-9M34 22q6-1 8 6 2-6 8-7M69 13q4 0 7 5 1-5 7-6M101 5q4 0 6 4 1-4 5-5M121 26q4 0 6 4 2-4 6-5"/>
-        </svg>
-        <div class="td-title"></div>
-      </div>
-      <div class="td-chart">
-        <div class="td-surface" aria-hidden="true"><div class="td-terrain"></div></div>
-        <div class="td-mission">
-          <span class="td-label">Firefight</span>
-          <h2>De volta à praia</h2>
-          <p>Na campanha, o esquadrão desembarca para explorar a ilha. Em Touchdown, a missão é defender a praia.</p>
-        </div>
-        <small class="td-note">Mapa ilustrativo do Studio</small>
-        <ul class="td-data" aria-label="Destaques da atualização">
-          <li><strong>10</strong> <span>mapas do Firefight</span></li>
-          <li><strong>13</strong> <span>missões da campanha com metas</span></li>
-          <li><strong><em>Até</em> 4</strong> <span>jogadores online</span></li>
-        </ul>
-      </div>
-      <div class="td-ray" aria-hidden="true"></div>
-      <div class="td-pin" aria-hidden="true"><span>Touchdown</span></div>
-      <div class="td-cue" aria-hidden="true">
-        <svg width="15" height="19" viewBox="0 0 15 19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 1v15M2 11l5.5 5.5L13 11"/></svg>
-        Role para explorar
-      </div>
-    </div>
-    <div class="td-info"></div>`;
-  const scene = sticky.querySelector('.td-scene');
-  const map = scene.querySelector('.td-chart');
-  const beach = scene.querySelector('.td-beach');
-  const meta = sticky.querySelector('.td-info');
-  const index = story.querySelector('.story-index');
-  scene.querySelector('.td-title').append(kicker, title);
-  scene.prepend(crumb);
-  meta.append(...header.children);
-  header.replaceChildren(sticky);
-  story.classList.add('td-story');
-
-  // Arte e crédito da reportagem continuam juntos. A arte editorial fica estática.
-  if (figure && credit?.tagName === 'SMALL' && trailer) {
-    figure.classList.add('td-original');
-    trailer.before(figure, credit);
-  }
-  const skip = document.createElement('button');
-  skip.className = 'td-skip';
-  skip.type = 'button';
-  skip.textContent = 'Pular a abertura';
-  header.prepend(skip);
-  skip.addEventListener('click', () => {
-    const destination = index?.querySelector('summary') || prose;
-    if (!index) destination.tabIndex = -1;
-    destination.focus({preventScroll:true});
-    destination.scrollIntoView({block:'start', behavior:'instant'});
-  });
-
-  const headings = [...prose.querySelectorAll(':scope > h2')];
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const events = new AbortController();
-  const signal = events.signal;
-  let observer, resize, raf = 0, staticView, last = -1, travel = 0;
-  const clamp = v => Math.min(1,Math.max(0,v));
-  function ease(a,b,x) {
-    const t = clamp((x-a)/(b-a));
-    return t*t*(3-2*t);
-  }
-  function paint() {
-    raf = 0;
-    if (staticView || !travel) return;
-    const progress = clamp(-header.getBoundingClientRect().top/travel);
-    if (progress === last) return;
-    last = progress;
-    const wipe = ease(.04,.78,progress);
-    const css = scene.style;
-    css.setProperty('--td-edge', (100-100*wipe).toFixed(3)+'%');
-    css.setProperty('--td-scan', (Math.sin(wipe*Math.PI)).toFixed(3));
-    css.setProperty('--td-zoom', (1+.068*wipe).toFixed(4));
-    css.setProperty('--td-drift', (-22*wipe).toFixed(2)+'px');
-    css.setProperty('--td-title', (1-ease(.31,.49,progress)).toFixed(3));
-    css.setProperty('--td-copy', ease(.50,.72,progress).toFixed(3));
-    css.setProperty('--td-data', ease(.61,.82,progress).toFixed(3));
-    css.setProperty('--td-pin', wipe.toFixed(3));
-    css.setProperty('--td-prompt', (1-ease(.01,.19,progress)).toFixed(3));
-  }
-  function requestPaint() {
-    if (!raf && !staticView) raf = requestAnimationFrame(paint);
-  }
-  function measure() {
-    // É preciso espaço para ler o quadro inteiro, inclusive com texto ampliado.
-    const h = beach.offsetHeight;
-    const tooTall = h > window.innerHeight - 8;
-    const narrow = scene.clientWidth <= 720;
-    const labels = map.querySelector('.td-mission').clientHeight;
-    const exceeds = labels + map.querySelector('.td-data').offsetHeight +
-      (narrow ? 204 : 104) > h ||
-      scene.querySelector('.td-title').offsetHeight > h*(narrow ? .5 : .64);
-    staticView = motion.matches || tooTall || exceeds;
-    story.classList.toggle('td-static', staticView);
-    travel = staticView ? 0 : header.offsetHeight - sticky.offsetHeight;
-    last = -1;
-    paint();
-  }
-  function observeTopics() {
-    observer?.disconnect();
-    if (motion.matches || !('IntersectionObserver' in window)) {
-      headings.forEach(h => h.classList.add('td-fixed'));
-      return;
-    }
-    observer = new IntersectionObserver(entries => {
-      for (const {target,isIntersecting} of entries) {
-        if (isIntersecting) {
-          target.classList.add('td-arrived');
-          observer.unobserve(target);
-        }
-      }
-    }, {rootMargin:'0px 0px -24px 0px'});
-    headings.forEach(h=>observer.observe(h));
-  }
-  window.addEventListener('scroll',requestPaint,{passive:true,signal});
-  window.addEventListener('resize',measure,{passive:true,signal});
-  window.addEventListener('pageshow',measure,{signal});
-  motion.addEventListener('change',()=>{measure();observeTopics()},{signal});
-  if ('ResizeObserver' in window) {
-    resize = new ResizeObserver(measure);
-    for (const node of [sticky,scene.querySelector('.td-title'),map.querySelector('.td-mission')]) resize.observe(node);
-  }
-  measure();
-  observeTopics();
-  return () => {
-    events.abort();
-    cancelAnimationFrame(raf);
-    observer?.disconnect();
-    resize?.disconnect();
-  };
-}
-
-let sairDeTouchdown;
-// O índice, os planetas e os endereços compartilhados usam os mesmos títulos.
-const astroPage = 'astro-bot-ps-plus-extra-deluxe-ps5.html';
-const astroTopics = ['como-baixar','ape-escape'];
-const astroHash = () => direct()?.page === astroPage &&
-  ['mapa-astro',...astroTopics].includes(location.hash.slice(1));
-
-function montarOrbita(root, item) {
-  if (item?.page !== astroPage) return;
-  const article = root.querySelector('.story');
-  const header = article?.querySelector('header');
-  const headings = [...article.querySelectorAll('.prose > h2')];
-  const photo = article.querySelector('figure.story-image');
-  const credit = photo?.nextElementSibling;
-  const rescue = headings[1]?.nextElementSibling;
-  if (headings.length !== 2 || !headings[0].textContent.includes('Como baixar') ||
-      !headings[1].textContent.includes('Ape Escape') || rescue?.tagName !== 'P' ||
-      credit?.tagName !== 'SMALL' || !header) return;
-
-  article.classList.add('astro-story');
-  headings.forEach((h,i) => {h.id=astroTopics[i]; h.tabIndex=-1});
-  const figcaption = document.createElement('figcaption');
-  const img = photo.querySelector('img');
-  img.width=2048; img.height=1152;
-  photo.className='astro-art';
-  credit.textContent=item.credit;
-  figcaption.append(item.caption,credit);
-  photo.append(figcaption);
-  rescue.after(photo);
-  header.insertAdjacentHTML('afterend', "<div class=\"astro-flight\">\n  <a class=\"astro-skip\" href=\"#mapa-astro\">Ir ao mapa\n    <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M10 3v13m-6-6 6 6 6-6\"/></svg>\n  </a>\n  <nav class=\"astro-map\" id=\"mapa-astro\" aria-label=\"Mapa da matéria\" tabindex=\"-1\">\n    <div class=\"astro-field\" aria-hidden=\"true\">\n      <div class=\"astro-sky\"></div>\n      <div class=\"astro-stars\"></div>\n      <div class=\"astro-horizon\"></div>\n      <svg class=\"astro-course\" viewBox=\"0 0 1000 440\" preserveAspectRatio=\"none\" fill=\"none\">\n        <path d=\"M-40 316 C 130 330 58 114 248 146 S 494 342 718 193 S 911 139 1045 62\" stroke=\"#c0eaff\" stroke-width=\"2.4\" stroke-dasharray=\"2 9\" stroke-linecap=\"round\"/>\n      </svg>\n      <div class=\"astro-world astro-blue\"><i></i><b></b><i></i></div>\n      <div class=\"astro-world astro-gold\"><i></i><b></b><i></i></div>\n      <div class=\"astro-comet\">\n        <svg viewBox=\"0 0 400 160\" fill=\"none\">\n          <defs><linearGradient id=\"astro-tail\"><stop stop-color=\"#4ecaff\" stop-opacity=\"0\"/><stop offset=\"0.84\" stop-color=\"#7ffaff\"/><stop offset=\"1\" stop-color=\"white\"/></linearGradient></defs>\n          <path d=\"M0 163 Q153 16 360 45 Q153 11 0 163\" fill=\"url(#astro-tail)\"/>\n          <path d=\"M45 131 Q165 8 360 45 M85 113 Q208 28 360 45\" stroke=\"url(#astro-tail)\" opacity=\".64\"/>\n        </svg>\n      </div>\n    </div>\n    <span class=\"astro-hint\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"7.4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"12\" ry=\"3\" transform=\"rotate(-32 12 12)\"/></svg><span>Mapa da matéria</span></span>\n    <a href=\"#como-baixar\" class=\"astro-destination\" aria-label=\"Como baixar Astro Bot no PS5\">\n      <span>Como baixar <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M2 10h15m-6-6 6 6-6 6\"/></svg></span>\n    </a>\n    <a href=\"#ape-escape\" class=\"astro-destination\" aria-label=\"Ape Escape na campanha de Astro Bot\">\n      <span>Ape Escape <svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M2 10h15m-6-6 6 6-6 6\"/></svg></span>\n    </a>\n  </nav>\n</div>");
-  const flight = article.querySelector('.astro-flight');
-  const map = flight.querySelector('.astro-map');
-  const skip = flight.querySelector('.astro-skip');
-  header.querySelector('.byline .meta')?.append(skip);
-  const hint = map.querySelector('.astro-hint span');
-  const links = [...map.querySelectorAll('a')];
-  const field = map.querySelector('.astro-field');
-  const parts = name => field.querySelector('.astro-'+name);
-  const [sky,stars,horizon,blue,gold,comet,course] =
-    ['sky','stars','horizon','blue','gold','comet','course'].map(parts);
-  const rings = [blue,gold].map(planet=>[...planet.querySelectorAll('i')]);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const events = new AbortController();
-  const signal = events.signal;
-  let frame=0, observer, zoom, last=-1, origin=0, stop=0;
-  const ease = t => t*t*(3-2*t);
-  const clamp = t => Math.max(0,Math.min(1,t));
-  for(let i=0;i<28;i++) {
-    const star = document.createElement('i');
-    star.style.cssText='left:'+((7+i*37.31)%100)+'%;top:'+((5+i*i*18.3)%100)+'%;opacity:'+(0.57+.4*Math.sin(i*24));
-    stars.append(star);
-  }
-
-  // Toda a viagem acompanha a rolagem nativa, inclusive no sentido inverso.
-  function paint(){
-    frame=0;
-    const raw = motion.matches || !origin ? 1 : clamp((origin-map.getBoundingClientRect().top)/(origin-stop));
-    if(raw===last) return;
-    last=raw;
-    const p=ease(raw), away=1-p, arc=Math.sin(p*Math.PI);
-    const compact=map.clientWidth<540;
-    const arrived = raw>=.99;
-    if (map.classList.contains('in-flight')===arrived) {
-      map.classList.toggle('in-flight',!arrived);
-      hint.textContent=arrived?'Mapa da matéria':'Role para viajar';
-    }
-    const transform=(node,x,y,scale=1)=>node.style.transform='translate3d('+x+'%,'+y+'%,0) scale('+scale+')';
-    transform(sky,4-8*p,2*p-1);
-    transform(stars,8-16*p,3*p-1.5);
-    transform(horizon,0,p*26);
-    horizon.style.opacity=clamp(1-p*1.9);
-    comet.style.opacity=clamp(away*3.5);
-    transform(comet,116*p,arc*100-47*p,1+arc*.75);
-    course.style.opacity=ease(clamp((p-.48)/.52));
-    transform(blue,-48*away-79*arc,-21*away-64*arc,1-.59*away+.24*arc);
-    transform(gold,-19*away+102*arc,-15*away+48*arc,1+(compact ? .44 : .30)*away+1.22*arc);
-    rings.forEach((pair,i)=>pair.forEach(r=>r.style.opacity=i?away:p));
-  }
-  function schedule(){
-    if (!frame && !motion.matches) frame=requestAnimationFrame(paint);
-  }
-  function measure(){
-    const start=map.getBoundingClientRect().top+scrollY;
-    stop=Math.min(start*.46,innerHeight*.16);
-    origin=Math.min(start,innerHeight*.77);
-    last=-1;
-    if(frame)cancelAnimationFrame(frame);
-    paint();
-  }
-  function select(id) {
-    links.forEach((a,i)=>{
-      if(astroTopics[i]===id) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
-  }
-  function focusOn(node, behavior) {
-    node.focus({preventScroll:true});
-    node.scrollIntoView({block:'start',behavior});
-  }
-  function pointTo(id) {
-    // O modo file: também permite abrir a edição pelo índice dentro da pasta.
-    if(direct()?.page===astroPage && location.hash!=='#'+id)
-      history.pushState(null,'','#'+id);
-    select(id);
-  }
-  function internal(event){
-    return event.button===0 && !event.altKey && !event.shiftKey && !event.ctrlKey && !event.metaKey;
-  }
-
-  skip.addEventListener('click',event=>{
-    if (!internal(event))return;
-    event.preventDefault();
-    pointTo(map.id);
-    focusOn(map,'instant');
-    measure();
-  },{signal});
-  links.forEach((link,i)=>link.addEventListener('click',event=>{
-    if (!internal(event))return;
-    event.preventDefault();
-    const dest=headings[i];
-    const moving=!motion.matches;
-    zoom?.cancel();
-    if(moving && field.animate){
-      const x=i?74:26, y=i?44:35;
-      field.style.transformOrigin=x+'% '+y+'%';
-      for (const label of [...links,hint])
-        label.animate([{opacity:1},{opacity:0,offset:.22},{opacity:0,offset:.91},{opacity:1}],475);
-      zoom=field.animate([
-        {transform:'scale(1)',offset:0},
-        {transform:'translate('+(50-x)+'%,'+(50-y)+'%) scale(2.9)',offset:.89},
-        {transform:'translate('+(50-x)+'%,'+(50-y)+'%) scale(3.15)',offset:1}
-      ],{duration:475,easing:'cubic-bezier(.17,.65,.38,1)'});
-    }
-    pointTo(dest.id);
-    focusOn(dest,moving?'smooth':'instant');
-  },{signal}));
-
-  const opts={passive:true,signal};
-  addEventListener('scroll',schedule,opts);
-  addEventListener('resize',measure,opts);
-  addEventListener('pageshow',measure,opts);
-  motion.addEventListener('change',()=>{zoom?.cancel();measure()},{signal});
-  if('ResizeObserver' in window){
-    observer=new ResizeObserver(measure);
-    for(const el of [document.body,header,map])observer.observe(el);
-  }
-  const place = () => {
-    const hash=location.hash.slice(1);
-    select(hash);
-    if(astroHash()) {
-      focusOn(document.getElementById(hash),'instant');
-      measure();
-    }
-  };
-  addEventListener('hashchange',place,{signal});
-  measure();
-  if (astroHash()) {
-    place();
-    document.fonts.ready.then(()=>{if(!signal.aborted && astroHash())place()});
-  }
-  return ()=>{events.abort();cancelAnimationFrame(frame);observer?.disconnect();zoom?.cancel()};
-}
-
-let sairDaOrbita;
 function render(){
- sairDaOrbita?.();sairDaOrbita=undefined;
- sairDeTouchdown?.();sairDeTouchdown=undefined;
  checkSection()
  const key=route(), item=key==='materia'?approved.find(a=>a.id===arg()):null
- if(location.protocol!=='file:' && location.hash && !astroHash() && (item||direct())){
+ if(location.protocol!=='file:' && location.hash && !atalhoAtual() && (item||direct())){
    const dest=new URL(item?item.page:'./'+location.hash, location.href)
    history.replaceState(null,'',dest)
  }
@@ -399,13 +142,15 @@ function render(){
  document.querySelector('meta[name="author"]')?.remove()
  if(main.querySelector('.story,.author-header')){
   const m=document.createElement('meta');m.name='author';m.content=authorInfo.name;document.head.append(m)
-  articleIndex()
-  sairDaOrbita=montarOrbita(main, item);
-  sairDeTouchdown=montarTouchdown(main, item);
+  articleIndex(); prepararAtalhos(item)
  }
  document.title=key==='inicio'?portalName+' · Jornal de games':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
  const canonical=document.querySelector('link[rel=canonical]')
- if(canonical&&!docShelf)canonical.href=new URL(item?item.page:'./',location.href)
+ if(canonical&&!docShelf)canonical.href=new URL(item?item.page:'./',enderecoOriginal||location.href)
+ if(schemaNoticia){
+  if(!item || JSON.parse(schemaNoticia.textContent).url!==canonical?.href)schemaNoticia.remove()
+  else if(!schemaNoticia.isConnected)document.head.append(schemaNoticia)
+ }
 }
 function refresh(){
  clearTimeout(expiryTimer)
@@ -434,7 +179,8 @@ function saveBtn(id,cls=''){return btn('salvar:'+id,saved.has(id)?'Remover dos s
 function title(text,end=''){return '<div class="sectiontop"><h2>'+esc(text)+'</h2>'+end+'</div>'}
 function meta(a){return '<div class="meta">'+ico('calendar',16)+dt(a)+(a.platforms?'<span class="platforms">'+esc(a.platforms)+'</span>':'')+'</div>'}
 
-function categories(){return data.categories.map(c=>'<a href="#editoria/'+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('')}
+function visibleCategories(){return data.categories.filter(c=>approved.some(a=>a.category===c))}
+function categories(){return visibleCategories().map(c=>'<a href="#editoria/'+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('')}
 function checkSection(){
  if(route()==='editoria'&&!data.categories.includes(arg())){
   history.replaceState(null,'','#noticias')
@@ -467,10 +213,12 @@ const shots=[
  ['https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/simpsons/hitandrun/simpsons-hit-and-run-announce/SIMPSONSHR-ANNOUNCE-002.webp','A casa dos Simpsons na Evergreen Terrace'],
  ['https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/simpsons/hitandrun/simpsons-hit-and-run-announce/SIMPSONSHR-ANNOUNCE-003.webp','A sala de estar da família Simpson'],
  ['https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/simpsons/hitandrun/simpsons-hit-and-run-announce/SIMPSONSHR-ANNOUNCE-004.webp','Homer se prepara para sair de carro']]
+const headlineText=text=>esc(text).replace(/PS Plus|Digital Deluxe|Hit &amp; Run/g,part=>'<span class="game-name">'+part+'</span>')
+const storyURL=a=>a.page||'#materia/'+a.id
 const catLink=a=>'<a href="#editoria/'+encodeURIComponent(a.category)+'" class="cat">'+esc(a.category)+'</a>'
 const pic=a=>a.cover?'<img src="'+esc(a.cover)+'" alt="" loading="lazy">':'<div class="pattern"><span>'+esc(a.category)+'</span></div>'
 function storyCard(a){
- return '<article class="storycard"><a class="thumb" href="#materia/'+a.id+'">'+pic(a)+'</a><div>'+catLink(a)+'<strong class="cardkicker">'+esc(a.kicker)+'</strong><h3><a href="#materia/'+a.id+'">'+esc(a.title)+'</a></h3><p>'+esc(a.deck)+'</p>'+meta(a)+'</div>'+saveBtn(a.id)+'</article>'
+ return '<article class="storycard"><a class="thumb" aria-label="'+esc(a.title)+'" href="'+esc(storyURL(a))+'">'+pic(a)+'</a><div>'+catLink(a)+'<strong class="cardkicker">'+esc(a.kicker)+'</strong><h3><a href="'+esc(storyURL(a))+'">'+headlineText(a.title)+'</a></h3><p>'+esc(a.deck)+'</p>'+meta(a)+'</div>'+saveBtn(a.id)+'</article>'
 }
 // The first four links keep their existing keys, even after a change of order.
 const radarKey=r=>r.saveKey || 'url-'+encodeURIComponent(r.url)
@@ -486,9 +234,9 @@ function hero(a){
  return '<article class="hero '+(isSim&&!currentCover?'keyart':a.cover===poeCover?'poe-cover':'')+'">'+(heroImg[0]?'<div class="heroimg"><img fetchpriority="high" src="'+esc(heroImg[0])+'" alt="'+esc(heroImg[1])+'"></div>':'<div class="herobg"><img alt="" src="'+coverMark+'"></div>')+
  '<div class="veil"></div><div class="dots"></div><div class="wrap hero-layout"><div class="hero-copy">'+
  '<div class="brow">'+catLink(a)+'<span>'+esc(a.kicker)+'</span></div>'+
- '<h1><a href="#materia/'+a.id+'">'+esc(a.title).replace('Hit &amp; Run','<span class="game-name">Hit &amp; Run</span>')+'</a></h1>'+
- '<p>'+esc(a.deck)+'</p>'+
- '<div class="ctas"><a class="action primary" href="#materia/'+a.id+'">'+ico('book',18)+'Ler notícia</a>'+
+ '<h1><a href="'+esc(storyURL(a))+'">'+headlineText(a.title)+'</a></h1>'+
+ '<p>'+headlineText(a.deck)+'</p>'+
+ '<div class="ctas"><a class="action primary" href="'+esc(storyURL(a))+'">'+ico('book',18)+'Ler notícia</a>'+
  (a.video?'<a class="action ghost" href="'+esc(a.video)+'"'+exterior+'>'+ico('play',17)+'Ver trailer</a>':'')+'</div></div>'+
  (isSim?'<div class="gallerybar">'+btn('prev','Imagem anterior','left')+'<button class="pages" data-action="fotos" aria-label="Abrir galeria de imagens">'+shots.map((x,i)=>'<i class="'+(i===currentCover?'now':'')+'"></i>').join('')+'</button>'+btn('next','Próxima imagem','right')+'</div>':'')+'</div></article>'
 }
@@ -499,10 +247,11 @@ function studioGame(){
  '<span class="action primary">'+ico('play',17)+'Jogar agora</span></a></section>'
 }
 function home(){
- const list=approved.filter(x=>x!==headline)
- const updates=list.length?'<section class="wrap section">'+title('Últimas notícias')+list.map(storyCard).join('')+'</section>':''
- const links='<section class="wrap section">'+title('No radar','<a class="more" href="#radar">'+ico('grid',16)+'Ver todos</a>')+radar()+'</section>'
- return (headline?hero(headline):approved.length?'':hero(null))+updates+studioGame()+docHome+links
+ const list=approved.filter(x=>x!==(headline||approved[0]))
+ const updates=list.length?'<section class="wrap section latest">'+title('Últimas notícias','<a class="more" href="#noticias" aria-label="Ver todas as notícias">Ver todas '+ico('right',17)+'</a>')+
+  '<div class="news-grid">'+list.map(storyCard).join('')+'</div></section>':''
+ const links='<section class="wrap section">'+title('No radar · links externos','<a class="more" href="#radar" aria-label="Ver todos os links externos">'+ico('grid',16)+'Ver todos</a>')+radar()+'</section>'
+ return '<div class="wrap front-lead">'+hero(headline||approved[0])+docHome+'</div>'+updates+studioGame()+links
 }
 function empty(t,d,url,button){
  return '<div class="empty"><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(url?'<a class="action primary" href="#'+url+'">'+esc(button)+'</a>':'')+'</div>'
@@ -512,12 +261,12 @@ function collection(){
  const t=isR?'No radar':isS?'Salvos':isE?arg():'Notícias'
  const results=approved.filter(a=>isS?saved.has(a.id):isE?a.category===arg():true)
  const rs=data.radar.filter(a=>isS?saved.has(radarKey(a)):isR&&(filter==='Tudo'||filter===a.tag))
- const opts=(isR?['Tudo',...data.radar.map(r=>r.tag)]:['Notícias',...data.categories]).map((label,i)=>isR?'<button data-action="filtro:'+i+'" class="'+(label===filter?'active':'')+'">'+label+'</button>':'<a class="'+(label===t?'active':'')+'" href="#'+(i===0?'noticias':'editoria/'+encodeURIComponent(label))+'">'+label+'</a>').join('')
+ const opts=(isR?['Tudo',...data.radar.map(r=>r.tag)]:['Todas',...visibleCategories()]).map((label,i)=>isR?'<button data-action="filtro:'+i+'" class="'+(label===filter?'active':'')+'">'+label+'</button>':'<a '+((isE?label===t:i===0)?'class="active" aria-current="page"':'')+' href="#'+(i===0?'noticias':'editoria/'+encodeURIComponent(label))+'">'+label+'</a>').join('')
  return '<section class="wrap inner"><div class="crumb"><a href="#inicio">Início</a>'+ico('right',14)+esc(t)+'</div><h1>'+esc(t)+'</h1>'+
  (isR?'<p class="intro">Seleção de links externos das editoras e dos estúdios.</p>':'')+
  (!isS?'<div class="filters">'+opts+'</div>':'')+
  (isR?radar(rs):results.map(storyCard).join('')+(isS&&rs.length?radar(rs):'')+
- (!results.length&&(!isS||!rs.length)?(isS?empty('Sua lista está vazia','Use o marcador para guardar uma notícia ou um link neste navegador.','inicio','Explorar a capa'):empty('Nenhuma notícia nesta editoria ainda.','Acompanhe as novidades já disponíveis.','noticias','Ver notícias')):''))+'</section>'
+ (!results.length&&(!isS||!rs.length)?(isS?empty('Sua lista está vazia','Use o marcador de uma notícia ou de um link para salvá-lo neste navegador.','inicio','Explorar a capa'):empty('Ainda não há notícias nesta seção.','Confira as últimas publicações do Studio.','noticias','Ver todas as notícias')):''))+'</section>'
 }
 
 function inline(s){
@@ -574,7 +323,9 @@ function articleIndex(){
  index.className='story-index'
  index.innerHTML='<summary>Nesta matéria '+ico('down',16)+'</summary><nav aria-label="Nesta matéria">'+
  headings.map((h,i)=>'<button data-action="topico:'+i+'">'+esc(h.textContent)+'</button>').join('')+'</nav>'
- main.querySelector('.article-grid').before(index)
+ const grid=main.querySelector('.article-grid')
+ index.open=matchMedia('(min-width: 941px)').matches
+ grid.prepend(index)
 }
 function jumpToTopic(i){
  const title=main.querySelectorAll('.story .prose > h2,.story .comparison > h2')[i]
@@ -583,16 +334,24 @@ function jumpToTopic(i){
  title.focus({preventScroll:true})
  title.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})
 }
+function continueReading(a){
+ const next=a.nextPage&&approved.find(x=>x.page===a.nextPage&&x.id!==a.id)
+ const choice=next&&a.connection
+   ? '<a class="continue-link" href="'+esc(storyURL(next))+'">'+pic(next)+
+     '<span><strong>'+headlineText(next.title)+'</strong><span class="connection">'+esc(a.connection)+'</span></span>'+ico('right',23)+'</a>'
+   : '<a class="all-news" href="#noticias" aria-label="Ver todas as notícias">Ver todas as notícias '+ico('right',17)+'</a>'
+ return '<section class="continue-studio">'+title('Continue no Studio')+choice+'</section>'
+}
 function article(a){
  if(!a)return empty('Edição não disponível','Acesse as notícias disponíveis na capa.','inicio','Ir para a capa')
  const isSim=a.id==='00'
  return '<article class="wrap story"><div class="crumb"><a href="#inicio">Início</a>'+ico('right',14)+'<a href="#noticias">Notícias</a>'+ico('right',14)+esc(a.category)+'</div>'+
- '<header><span class="eyebrow">'+esc(a.kicker)+'</span><h1>'+esc(a.title)+'</h1><p>'+esc(a.deck)+'</p>'+
+ '<header><span class="eyebrow">'+esc(a.kicker)+'</span><h1>'+headlineText(a.title)+'</h1><p>'+headlineText(a.deck)+'</p>'+
  authorLine(a)+'</header>'+
  (a.cover?'<figure class="story-image'+(a.cover===poeCover?' poe-cover':'')+'"><img src="'+esc(isSim&&a.cover===shots[0][0]?'https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/simpsons/hitandrun/simpsons-hit-and-run-announce/SIMPSONSHR-ANNOUNCE-001.webp':a.cover)+'" alt="'+esc(a.caption||a.title)+'">'+(isSim?'<button data-action="fotos" class="action ghost">'+ico('gallery',17)+'Galeria</button>':'')+'</figure><small>'+(a.caption?esc(a.caption)+' · ':'')+esc(a.credit)+'</small>':'')+
  '<div class="article-grid"><div class="prose">'+reading(a)+(isSim?comparison():'')+
- '<div class="article-bottom">'+catLink(a)+'<button class="action outline" data-action="salvar:'+a.id+'">'+ico('mark',17)+(saved.has(a.id)?'Remover dos salvos':'Salvar matéria')+'</button></div>'+authorEnd()+'</div>'+
- '<aside>'+title('No radar')+data.radar.slice(0,3).map(r=>'<a class="side" href="'+esc(r.url)+'"'+exterior+'><img alt="" src="'+esc(r.image)+'"><span>'+esc(r.title)+'<small>'+esc(r.source)+' '+ico('link',12)+'</small></span></a>').join('')+'</aside></div></article>'
+ '<div class="article-bottom">'+catLink(a)+'<button class="action outline" data-action="salvar:'+a.id+'">'+ico('mark',17)+(saved.has(a.id)?'Remover dos salvos':'Salvar matéria')+'</button></div>'+continueReading(a)+authorEnd()+'</div></div>'+
+ '<aside class="news-sources">'+title('No radar · links externos')+'<div class="sources-list">'+data.radar.slice(0,3).map(r=>'<a class="side" href="'+esc(r.url)+'"'+exterior+'><img alt="" src="'+esc(r.image)+'"><span>'+esc(r.title)+'<small>'+esc(r.source)+' '+ico('link',12)+'</small></span></a>').join('')+'</div></aside></article>'
 }
 function showModal(name,html,cls=''){
  popup.className=cls
@@ -611,7 +370,7 @@ function searchPage(){
  $('.matches').innerHTML=(items.length?items.map(a=>{
    if(a===docIssue)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(a===coral)return '<a href="'+coral.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+coral.title+'</a>'
-   return '<a '+(a.id?'href="#materia/'+a.id+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
+   return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
  }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
  }
  f.oninput=change;change();f.focus()
@@ -619,7 +378,7 @@ function searchPage(){
 
 function move(step){
  currentCover=(currentCover+step+shots.length)%shots.length
- if($('.hero'))$('.hero').outerHTML=hero(headline)
+ if($('.hero'))$('.hero').outerHTML=hero(headline||approved[0])
  if(popup.open)photos()
 }
 
@@ -672,7 +431,7 @@ window.addEventListener('keydown',e=>{
  if((popup.open?popup.className==='photos':!!$('.gallerybar'))&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)
 })
 window.addEventListener('hashchange',e=>{
- if(astroHash() && main.querySelector('.astro-story'))return;
+ if(atalhoAtual()&&main.querySelector('.story')){mostrarTopico();return}
  if(popup.open&&!closeBox()){history.replaceState(null,'',e.oldURL);return}
  window.scrollTo(0,0);filter='Tudo';currentCover=0;refresh()
 })

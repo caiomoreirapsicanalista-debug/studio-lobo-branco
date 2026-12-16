@@ -9,6 +9,8 @@
   const scope = independent ? 'independente' : 'portal';
   const key = 'slb:estatisticas:v1:' + scope;
   const pendingKey = key + ':proximo-clique';
+  const readingKey = key + ':leitura';
+  const readingTimeout = 30 * 60 * 1000;
   const day = 86400000;
   const game = !!document.querySelector('#game-window');
   const documentary = !!document.querySelector('main section[data-chap]');
@@ -21,6 +23,7 @@
   window[disabled] = true;
   let state = null, expires = 0, active = false, loaded = false, timer;
   let current = '', previous = '', scrolled = false;
+  let lastReadingScroll = 0;
   const chapters = new Set();
   const edition = document.getElementById('edicao');
   const articles = new Map();
@@ -58,9 +61,49 @@
     };
   }
   function send() { window.dataLayer.push(arguments); }
+  // As abas compartilham apenas a primeira notícia, o último uso e a conclusão.
+  // A trava impede dois destinos simultâneos de marcar a mesma sessão.
+  function updateReading(arrival) {
+    if (independent || game || !active || state !== 'aceito' ||
+        document.visibilityState !== 'visible' || !navigator.locks) return;
+    const when = Date.now();
+    const validity = expires;
+    const page = current;
+    if (!page || when >= validity) return;
+    const news = arrival && Array.from(articles.values()).includes(page) &&
+      !!document.querySelector('main article.story');
+    const doc = arrival && documentary && page.startsWith('/documentarios/') && page !== '/documentarios/';
+    const view = context();
+    navigator.locks.request(readingKey, () => {
+      // Outra aba pode retirar o aceite antes de recebermos o evento storage.
+      const consent = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!active || state !== 'aceito' || expires !== validity || Date.now() >= validity ||
+          consent?.choice !== 'aceito' || consent.until !== validity) return;
+      let session = JSON.parse(localStorage.getItem(readingKey) || 'null');
+      if (session && (session.validade !== validity || when - session.ultimo >= readingTimeout)) {
+        localStorage.removeItem(readingKey);
+        session = null;
+      }
+      let metric;
+      let details = {};
+      if (!session) {
+        if (!news) return;
+        session = { primeira: page, ultimo: when, concluida: false, validade: validity };
+        metric = 'sessao_com_noticia';
+      } else if (!session.concluida && (doc || (news && page !== session.primeira))) {
+        session.concluida = true;
+        metric = 'segunda_leitura';
+        details = { origem_pagina: session.primeira, destino: page, tipo_destino: doc ? 'documentario' : 'noticia' };
+      }
+      session.ultimo = Math.max(when, session.ultimo);
+      localStorage.setItem(readingKey, JSON.stringify(session));
+      if (metric) send('event', metric, { ...view, ...details, send_to: id });
+    }).catch(() => { /* Sem acesso ao estado compartilhado, preservar as demais métricas. */ });
+  }
   function event(name, params = {}) {
     if (!active || state !== 'aceito' || Date.now() >= expires) return;
     send('event', name, { ...context(), ...params, send_to: id });
+    updateReading(name === 'page_view');
   }
   function onChapter() {
     if (!active || !documentary) return;
@@ -70,7 +113,12 @@
     event('capitulo_visto', { capitulo: 'cap_' + chapter });
   }
   function onScroll() {
-    if (!active || game || scrolled || pathFor(location) !== current) return;
+    if (!active || game || pathFor(location) !== current) return;
+    if (!independent && Date.now() - lastReadingScroll >= 15000) {
+      lastReadingScroll = Date.now();
+      updateReading(false);
+    }
+    if (scrolled) return;
     const height = document.documentElement.scrollHeight;
     if (height > innerHeight && Math.max(0, scrollY) + innerHeight >= 0.90 * height) {
       scrolled = true;
@@ -112,8 +160,9 @@
     if (!a || a.closest('#slb-painel') || !/^https?:$/.test(a.protocol)) return;
     const pos = a.closest('.matches') ? 'busca' : a.closest('.hero') ? 'manchete'
       : a.closest('.studio-game') ? 'chamada_jogo' : a.closest('#top,.mobnav') ? 'menu'
-      : a.closest('#footer') ? 'rodape' : a.closest('.storycard') ? (document.querySelector('.story') ? 'relacionadas' : 'lista')
-      : a.closest('.doc-card') ? 'documentarios' : a.closest('.back-portal') ? 'voltar' : 'conteudo';
+      : a.closest('#footer') ? 'rodape' : a.closest('.doc-card') ? 'documentarios'
+      : a.closest('.continue-studio') ? 'relacionadas' : a.closest('.storycard') ? (document.querySelector('.story') ? 'relacionadas' : 'lista')
+      : a.closest('.back-portal') ? 'voltar' : 'conteudo';
     const base = { origem_pagina: current, posicao: pos };
     if (a.origin !== location.origin) {
       event('click', { ...base, link_domain: a.hostname, outbound: true });
@@ -172,6 +221,9 @@
     active = false;
     current = previous = '';
     try { sessionStorage.removeItem(pendingKey); } catch { /* Armazenamento indisponível. */ }
+    if (!independent) {
+      try { localStorage.removeItem(readingKey); } catch { /* Armazenamento indisponível. */ }
+    }
     // Não emitir pings de recusa. Apagar apenas os cookies desta integração.
     try {
       for (const pair of document.cookie.split(';')) {
@@ -209,6 +261,9 @@
   });
   window.addEventListener('storage', e => { if (!e.key || e.key === key) verify(); });
   window.addEventListener('pageshow', e => { if (e.persisted) verify(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') updateReading(true);
+  });
   window.addEventListener('hashchange', visit);
   window.addEventListener('popstate', () => setTimeout(visit, 0));
   window.addEventListener('scroll', onScroll, { passive: true });
