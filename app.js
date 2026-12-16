@@ -61,7 +61,167 @@ function arg(){
  try{return location.hash?decodeURIComponent(location.hash.split('/')[1]||''):(direct()?.id||'')}
  catch{return ''}
 }
+// Este módulo é montado junto ao leitor, que também troca de matéria sem recarregar a janela.
+function montarTouchdown(root, item) {
+  if (item?.page !== 'halo-campaign-evolved-firefight-atualizacao.html') return;
+  const story = root.querySelector('article.story');
+  const header = story?.querySelector(':scope > header');
+  const title = header?.querySelector('h1');
+  const kicker = header?.querySelector('.eyebrow');
+  const prose = story?.querySelector('.prose');
+  const crumb = story?.querySelector('.crumb');
+  const figure = story?.querySelector('figure.story-image');
+  const credit = figure?.nextElementSibling;
+  const trailer = prose?.querySelector('.trailer');
+  if (!title || !kicker || !prose || !crumb) return;
+
+  const sticky = document.createElement('div');
+  sticky.className = 'td-sticky';
+  sticky.innerHTML = `
+    <div class="td-scene">
+      <div class="td-beach">
+        <picture aria-hidden="true">
+          <source media="(max-width: 720px)" srcset="media/halo/praia-vertical.webp">
+          <img fetchpriority="high" src="media/halo/praia.webp" alt="">
+        </picture>
+        <svg class="td-birds" viewBox="0 0 140 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 9q6 0 9 6 0-6 8-9M34 22q6-1 8 6 2-6 8-7M69 13q4 0 7 5 1-5 7-6M101 5q4 0 6 4 1-4 5-5M121 26q4 0 6 4 2-4 6-5"/>
+        </svg>
+        <div class="td-title"></div>
+      </div>
+      <div class="td-chart">
+        <div class="td-surface" aria-hidden="true"><div class="td-terrain"></div></div>
+        <div class="td-mission">
+          <span class="td-label">Firefight</span>
+          <h2>De volta à praia</h2>
+          <p>Na campanha, o esquadrão desembarca para explorar a ilha. Em Touchdown, a missão é defender a praia.</p>
+        </div>
+        <small class="td-note">Mapa ilustrativo do Studio</small>
+        <ul class="td-data" aria-label="Destaques da atualização">
+          <li><strong>10</strong> <span>mapas do Firefight</span></li>
+          <li><strong>13</strong> <span>missões da campanha com metas</span></li>
+          <li><strong><em>Até</em> 4</strong> <span>jogadores online</span></li>
+        </ul>
+      </div>
+      <div class="td-ray" aria-hidden="true"></div>
+      <div class="td-pin" aria-hidden="true"><span>Touchdown</span></div>
+      <div class="td-cue" aria-hidden="true">
+        <svg width="15" height="19" viewBox="0 0 15 19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 1v15M2 11l5.5 5.5L13 11"/></svg>
+        Role para explorar
+      </div>
+    </div>
+    <div class="td-info"></div>`;
+  const scene = sticky.querySelector('.td-scene');
+  const map = scene.querySelector('.td-chart');
+  const beach = scene.querySelector('.td-beach');
+  const meta = sticky.querySelector('.td-info');
+  const index = story.querySelector('.story-index');
+  scene.querySelector('.td-title').append(kicker, title);
+  scene.prepend(crumb);
+  meta.append(...header.children);
+  header.replaceChildren(sticky);
+  story.classList.add('td-story');
+
+  // Arte e crédito da reportagem continuam juntos. A arte editorial fica estática.
+  if (figure && credit?.tagName === 'SMALL' && trailer) {
+    figure.classList.add('td-original');
+    trailer.before(figure, credit);
+  }
+  const skip = document.createElement('button');
+  skip.className = 'td-skip';
+  skip.type = 'button';
+  skip.textContent = 'Pular a abertura';
+  header.prepend(skip);
+  skip.addEventListener('click', () => {
+    const destination = index?.querySelector('summary') || prose;
+    if (!index) destination.tabIndex = -1;
+    destination.focus({preventScroll:true});
+    destination.scrollIntoView({block:'start', behavior:'instant'});
+  });
+
+  const headings = [...prose.querySelectorAll(':scope > h2')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new AbortController();
+  const signal = events.signal;
+  let observer, resize, raf = 0, staticView, last = -1, travel = 0;
+  const clamp = v => Math.min(1,Math.max(0,v));
+  function ease(a,b,x) {
+    const t = clamp((x-a)/(b-a));
+    return t*t*(3-2*t);
+  }
+  function paint() {
+    raf = 0;
+    if (staticView || !travel) return;
+    const progress = clamp(-header.getBoundingClientRect().top/travel);
+    if (progress === last) return;
+    last = progress;
+    const wipe = ease(.04,.78,progress);
+    const css = scene.style;
+    css.setProperty('--td-edge', (100-100*wipe).toFixed(3)+'%');
+    css.setProperty('--td-scan', (Math.sin(wipe*Math.PI)).toFixed(3));
+    css.setProperty('--td-zoom', (1+.068*wipe).toFixed(4));
+    css.setProperty('--td-drift', (-22*wipe).toFixed(2)+'px');
+    css.setProperty('--td-title', (1-ease(.31,.49,progress)).toFixed(3));
+    css.setProperty('--td-copy', ease(.50,.72,progress).toFixed(3));
+    css.setProperty('--td-data', ease(.61,.82,progress).toFixed(3));
+    css.setProperty('--td-pin', wipe.toFixed(3));
+    css.setProperty('--td-prompt', (1-ease(.01,.19,progress)).toFixed(3));
+  }
+  function requestPaint() {
+    if (!raf && !staticView) raf = requestAnimationFrame(paint);
+  }
+  function measure() {
+    // É preciso espaço para ler o quadro inteiro, inclusive com texto ampliado.
+    const h = beach.offsetHeight;
+    const tooTall = h > window.innerHeight - 8;
+    const narrow = scene.clientWidth <= 720;
+    const labels = map.querySelector('.td-mission').clientHeight;
+    const exceeds = labels + map.querySelector('.td-data').offsetHeight +
+      (narrow ? 204 : 104) > h ||
+      scene.querySelector('.td-title').offsetHeight > h*(narrow ? .5 : .64);
+    staticView = motion.matches || tooTall || exceeds;
+    story.classList.toggle('td-static', staticView);
+    travel = staticView ? 0 : header.offsetHeight - sticky.offsetHeight;
+    last = -1;
+    paint();
+  }
+  function observeTopics() {
+    observer?.disconnect();
+    if (motion.matches || !('IntersectionObserver' in window)) {
+      headings.forEach(h => h.classList.add('td-fixed'));
+      return;
+    }
+    observer = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) {
+        if (isIntersecting) {
+          target.classList.add('td-arrived');
+          observer.unobserve(target);
+        }
+      }
+    }, {rootMargin:'0px 0px -24px 0px'});
+    headings.forEach(h=>observer.observe(h));
+  }
+  window.addEventListener('scroll',requestPaint,{passive:true,signal});
+  window.addEventListener('resize',measure,{passive:true,signal});
+  window.addEventListener('pageshow',measure,{signal});
+  motion.addEventListener('change',()=>{measure();observeTopics()},{signal});
+  if ('ResizeObserver' in window) {
+    resize = new ResizeObserver(measure);
+    for (const node of [sticky,scene.querySelector('.td-title'),map.querySelector('.td-mission')]) resize.observe(node);
+  }
+  measure();
+  observeTopics();
+  return () => {
+    events.abort();
+    cancelAnimationFrame(raf);
+    observer?.disconnect();
+    resize?.disconnect();
+  };
+}
+
+let sairDeTouchdown;
 function render(){
+ sairDeTouchdown?.();sairDeTouchdown=undefined;
  checkSection()
  const key=route(), item=key==='materia'?approved.find(a=>a.id===arg()):null
  if(location.protocol!=='file:' && location.hash && (item||direct())){
@@ -75,6 +235,7 @@ function render(){
  if(main.querySelector('.story,.author-header')){
   const m=document.createElement('meta');m.name='author';m.content=authorInfo.name;document.head.append(m)
   articleIndex()
+  sairDeTouchdown=montarTouchdown(main, item);
  }
  document.title=key==='inicio'?portalName+' · Jornal de games':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
  const canonical=document.querySelector('link[rel=canonical]')
