@@ -90,7 +90,15 @@ function txt(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').t
 function dt(a){return new Date(a.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).replace(' de ',' ').replace(' de ',' ').replace('.','')}
 const exterior=' target="_blank" rel="noopener noreferrer"'
 const portalName='Studio Lobo Branco'
-const coral={url:'cobrinha-coral/',title:'Cobrinha Coral',category:'Jogo do Studio',platforms:'PC celular',tag:'jogar cobra snake leão Recife',description:'Uma homenagem aos jogos de celular dos anos 2000. Escolha entre campo aberto e labirinto.'}
+const studioGames=[
+ {id:'noronha',url:'as-aventuras-de-noronha/',title:'As Aventuras de Noronha — O Tesouro Perdido',image:'media/as-aventuras-de-noronha.jpg',
+  genre:'Aventura',tag:'pirata Fernando de Noronha mapa tesouro marés plataforma',description:'Salte entre rochas, balance nas cordas e reúna os três pedaços do mapa para encontrar o tesouro.'},
+ {id:'coral',url:'cobrinha-coral/',title:'Cobrinha Coral',image:'media/cobrinha-coral.jpg?v=2',
+  genre:'Arcade',tag:'cobra snake leão Recife',description:'Uma homenagem aos jogos de celular dos anos 2000. Escolha entre campo aberto e labirinto.'}
+].map(game=>({...game,category:'Jogos do Studio',platforms:'PC celular',tag:'jogar '+game.genre+' '+game.tag}))
+function playLinks(){
+ return studioGames.map(g=>'<a class="play-link" href="'+g.url+'" aria-label="Jogar '+esc(g.title)+'">'+ico('gamepad',19)+esc(g.title)+'</a>').join('')
+}
 
 const coverMark='marcas/intervalo/simbolo-escuro.svg'
 function signatureLogo(onLight=false){
@@ -192,7 +200,7 @@ function menu(){
   const light=document.documentElement.dataset.theme==='claro'
   topbar.innerHTML='<div class="wrap bar">'+signatureLogo()+'<nav aria-label="Navegação">'+nav('inicio','Início')+nav('noticias','Notícias')+
   '<button class="navitem '+(current==='editoria'?'active':'')+'" aria-expanded="false" data-action="editorias">Editorias '+ico('down',15)+'</button>'+
-  docNav()+nav('radar','No radar')+'<a class="navitem play-link" href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" title="Jogar Cobrinha Coral">'+ico('gamepad',20)+'Jogar</a></nav><div class="tools">'+btn('buscar','Buscar','search')+
+  docNav()+nav('radar','No radar')+'<button class="navitem play-link" data-action="jogar" aria-expanded="false" aria-controls="drop">'+ico('gamepad',20)+'Jogar '+ico('down',15)+'</button></nav><div class="tools">'+btn('buscar','Buscar','search')+
   '<a class="ico marked '+(current==='salvos'?'active':'')+'" href="#salvos" title="Salvos" aria-label="Salvos">'+ico('mark')+(saved.size?'<b></b>':'')+'</a>'+
   btn('tema',light?'Usar tema escuro':'Usar tema claro',light?'moon':'sun','theme')+
   btn('menu','Abrir menu','menu','hamb')+'</div><div id="drop" hidden></div></div>'
@@ -201,11 +209,15 @@ function menu(){
 function drop(kind){
  const el=$('#drop')
  if(menuOpen===kind||!kind){el.hidden=true;menuOpen='';topbar.querySelectorAll('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));return}
+ topbar.querySelectorAll('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))
  menuOpen=kind;el.hidden=false;el.className=kind
  const trigger=topbar.querySelector('[data-action="'+kind+'"]')
  trigger.setAttribute('aria-expanded','true')
- el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a>'+docNav(true)+'<a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button><a class="play-link" href="'+coral.url+'">'+ico('gamepad',18)+' Jogar Cobrinha Coral</a></div><strong>Editorias</strong><div>'+categories()+'</div>':'<div>'+categories()+'</div>'
- el.style.left=kind==='editorias'?trigger.offsetLeft-10+'px':''
+ const games='<strong>Jogar</strong><div class="play-options">'+playLinks()+'</div>'
+ el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a>'+docNav(true)+'<a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button></div>'+games+'<strong>Editorias</strong><div>'+categories()+'</div>':kind==='jogar'?'<div class="play-options">'+playLinks()+'</div>':'<div>'+categories()+'</div>'
+ el.style.left=kind==='menu'?'':Math.max(0,Math.min(trigger.offsetLeft-10,topbar.querySelector('.bar').clientWidth-el.offsetWidth))+'px'
+ el.scrollTop=0
+ if(kind==='jogar')el.querySelector('a').focus({preventScroll:true})
 }
 const shots=[
  ['https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4231510/9d5ec72ea8f8c422c6bb0b5c4d748355d171ebb9/page_bg_raw.jpg','Homer comemora de braços erguidos'],
@@ -241,10 +253,13 @@ function hero(a){
  (isSim?'<div class="gallerybar">'+btn('prev','Imagem anterior','left')+'<button class="pages" data-action="fotos" aria-label="Abrir galeria de imagens">'+shots.map((x,i)=>'<i class="'+(i===currentCover?'now':'')+'"></i>').join('')+'</button>'+btn('next','Próxima imagem','right')+'</div>':'')+'</div></article>'
 }
 function studioGame(){
- return '<section class="wrap studio-game" aria-labelledby="coral-title"><a href="'+coral.url+'" aria-label="Jogar Cobrinha Coral" aria-describedby="coral-desc">'+
- '<img src="media/cobrinha-coral.jpg?v=2" alt="" width="1080" height="600" loading="lazy">'+
- '<div><span class="game-label">'+ico('gamepad',19)+coral.category+'</span><h2 id="coral-title">'+coral.title+'</h2><p id="coral-desc">'+coral.description+'</p></div>'+
- '<span class="action primary">'+ico('play',17)+'Jogar agora</span></a></section>'
+ return '<section class="wrap section studio-game" aria-label="Jogos do Studio">'+title('Jogos do Studio')+
+ '<div class="game-grid">'+studioGames.map(g=>
+  '<a href="'+g.url+'" aria-label="Jogar '+esc(g.title)+'" aria-describedby="'+g.id+'-desc">'+
+  '<img src="'+g.image+'" alt="" width="1080" height="600" loading="lazy">'+
+  '<div><span class="game-label">'+ico('gamepad',18)+esc(g.genre)+'</span><h3>'+esc(g.title)+'</h3>'+
+  '<p id="'+g.id+'-desc">'+esc(g.description)+'</p><span class="action primary">'+ico('play',17)+'Jogar agora</span></div></a>'
+ ).join('')+'</div></section>'
 }
 function home(){
  const list=approved.filter(x=>x!==(headline||approved[0]))
@@ -366,10 +381,10 @@ function searchPage(){
  const f=$('.searchbox input')
  function change(){
  const t=txt(f.value)
- const items=[...approved,coral,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
+ const items=[...approved,...studioGames,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
  $('.matches').innerHTML=(items.length?items.map(a=>{
    if(a===docIssue)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
-   if(a===coral)return '<a href="'+coral.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+coral.title+'</a>'
+   if(studioGames.includes(a))return '<a href="'+a.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+esc(a.title)+'</a>'
    return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
  }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
  }
@@ -387,7 +402,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.skip')){e.preventDefault();main.focus();return}
  if(e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeBox();return}
  const [key,val]=(b?.dataset.action||'').split(':')
- if(menuOpen&&key!=='menu'&&key!=='editorias')drop('')
+ if(menuOpen&&!['menu','editorias','jogar'].includes(key))drop('')
  if(e.target.closest('a[href^="#"]')&&popup.open)closeBox()
  if(!key)return
  switch(key){
@@ -396,7 +411,7 @@ document.addEventListener('click',e=>{
  case 'tema':{
  const t=document.documentElement.dataset.theme==='escuro'?'claro':'escuro'
  localStorage.setItem('replay:tema',t);document.documentElement.dataset.theme=t;menu();break}
- case 'menu':case 'editorias':drop(key);break
+ case 'jogar':case 'menu':case 'editorias':drop(key);break
  case 'salvar':{
  const add=!saved.has(val)
  if(add)saved.add(val);else saved.delete(val)
@@ -424,9 +439,12 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('input',e=>{if(e.target.matches('.compare input'))$('.compare').style.setProperty('--pos',e.target.value+'%')})
 popup.addEventListener('cancel',e=>{e.preventDefault();closeBox()})
+document.addEventListener('focusin',e=>{
+ if(menuOpen==='jogar'&&!e.target.closest('#drop,[data-action="jogar"]'))drop('')
+})
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return
- if(e.key==='Escape'&&menuOpen)drop('')
+ if(e.key==='Escape'&&menuOpen){const trigger=topbar.querySelector('[data-action="'+menuOpen+'"]');drop('');trigger?.focus()}
  if(e.key==='/'&&!popup.open&&data){e.preventDefault();searchPage()}
  if((popup.open?popup.className==='photos':!!$('.gallerybar'))&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)
 })

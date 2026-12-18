@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR" data-edicao="aventura">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12394b">
+  <title>As Aventuras de Noronha — O Tesouro Perdido</title>
+  <meta name="application-name" content="As Aventuras de Noronha — O Tesouro Perdido">
+  <meta name="description" content="Descubra três fragmentos de um mapa entre marés encantadas, cordas e ruínas. Uma aventura de um pirata atrapalhado em Fernando de Noronha, do Studio Lobo Branco.">
+  <meta name="author" content="Studio Lobo Branco">
+  <link rel="icon" href="assets/bussola.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://studiolobobranco.com.br/as-aventuras-de-noronha/">
+<meta name="referrer" content="no-referrer">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="As Aventuras de Noronha — O Tesouro Perdido">
+<meta property="og:description" content="Descubra três fragmentos de um mapa entre marés encantadas, cordas e ruínas. Uma aventura de um pirata atrapalhado em Fernando de Noronha, do Studio Lobo Branco.">
+<meta property="og:url" content="https://studiolobobranco.com.br/as-aventuras-de-noronha/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Lobo Branco">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://studiolobobranco.com.br/media/as-aventuras-de-noronha.jpg">
+<meta property="og:image:alt" content="O pirata no cais de Fernando de Noronha, com o navio ao fundo.">
+<link rel="stylesheet" href="../preferencias.css?v=60d69d90f4">
+<script defer src="../audiencia.js?v=60d69d90f4" data-edicao="portal"></script>
+<script defer src="../preferencias.js?v=60d69d90f4"></script>
+</head>
+<body id="game-window">
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="ico-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></symbol>
+    <symbol id="ico-undo" viewBox="0 0 24 24"><path d="M4 11a8.4 8.4 0 1 1 2 7M4 4v7h7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ico-mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" stroke="currentColor" stroke-linejoin="round"/><path d="m16 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="ico-sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" stroke="currentColor" stroke-linejoin="round"/><path d="M16 8q3 4 0 8m3-11q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M2 11.4 11 3q2-1 2 1v4.6h7.7c1 0 1.3.4 1.3 1.4v4c0 1-.3 1.4-1.3 1.4H13V20q0 2-2 1l-9-8.4q-.7-.6 0-1.2"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+  </defs>
+</svg>
+<div id="cover" role="main" aria-label="As Aventuras de Noronha — O Tesouro Perdido" hidden>
+  <div id="conteudo" tabindex="-1">
+  <canvas id="island" aria-hidden="true"></canvas>
+  <canvas id="coverLogo" role="img" aria-label="As Aventuras de Noronha — O Tesouro Perdido"></canvas>
+  <button id="startGame" aria-describedby="coverStatus">
+    <svg aria-hidden="true"><use href="#ico-play"/></svg><span>Jogar</span>
+  </button>
+  <p id="coverStatus"></p>
+  <button id="coverSound" aria-label="Ativar som" title="Ativar som" aria-pressed="false"><svg aria-hidden="true"><use href="#ico-mute"/></svg></button>
+  </div>
+  <footer>
+    <a id="footer" class="back-portal" href="../"><span aria-hidden="true">←</span> Voltar ao portal</a>
+  </footer>
+</div>
+<main id="stage" aria-label="As Aventuras de Noronha — O Tesouro Perdido">
+  <canvas id="game" aria-label="Use as marés encantadas para encontrar o fragmento do mapa preso ao mastro." aria-describedby="keys"></canvas>
+  <div class="shade"></div>
+  <canvas id="titleArt" width="900" height="310" role="img" aria-label="As Aventuras de Noronha — O Tesouro Perdido"></canvas>
+  <nav aria-label="Opções da partida">
+    <button id="sound" aria-label="Ativar som" title="Ativar som" aria-pressed="false"><svg><use href="#ico-mute"/></svg></button>
+    <button id="restart" aria-label="Reiniciar travessia" title="Reiniciar travessia"><svg><use href="#ico-undo"/></svg></button>
+    <button id="pause" aria-label="Pausar" title="Pausar (Esc)"><svg><use href="#ico-pause"/></svg></button>
+  </nav>
+  <div id="loot" aria-label="Progresso do mapa"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M3 6l11-4 10 4 11-3-1 21-11 4-10-4-10 4Z" fill="#ffdf84" stroke="#462629" stroke-width="2"/><path d="M14 4l-1 19M24 7l-1 19" stroke="#cb904c" stroke-width="1.8"/><path d="M6 21Q11 9 16 15t12-4" fill="none" stroke="#683630" stroke-width="2" stroke-dasharray="3 2"/><path d="M25 9l6 6m0-6-6 6" stroke="#d53722" stroke-width="2.5"/></svg><span>0 / 3</span></div>
+  <div id="chapter" aria-hidden="true">II · Por um fio</div>
+  <div id="hint" role="status"></div>
+  <div id="keys">
+    <span><kbd>←</kbd><kbd>→</kbd> <span id="movement">Andar</span></span>
+    <span><kbd>↑</kbd> <b class="actionLabel">Pular</b></span>
+    <span><kbd>↓</kbd> Soltar</span>
+  </div>
+  <div id="touch">
+    <div class="pad">
+      <button data-action="left" aria-label="Andar para a esquerda"><svg><use href="#ico-arrow"/></svg><b>Esquerda</b></button>
+      <button data-action="right" aria-label="Andar para a direita"><svg><use href="#ico-arrow"/></svg><b>Direita</b></button>
+    </div>
+    <div class="pad">
+      <button data-action="drop" aria-label="Soltar"><svg><use href="#ico-arrow"/></svg><b>Soltar</b></button>
+      <button data-action="jump" aria-label="Pular"><svg><use href="#ico-arrow"/></svg><b class="actionLabel">Pular</b></button>
+    </div>
+  </div>
+  <div id="loading">Preparando a travessia…</div>
+  <div id="overlay" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <small id="edition">As Aventuras de Noronha — O Tesouro Perdido</small>
+      <h1 id="dialogTitle">Pausa</h1>
+      <canvas id="chart" width="1320" height="704" role="img" aria-label="Mapa do tesouro com o primeiro de três fragmentos"></canvas>
+      <p id="description"></p>
+      <div id="choices" hidden>
+        <button id="first"><b>I</b>Marés encantadas</button>
+        <button id="second"><b>II</b>Por um fio</button>
+        <button id="third"><b>III</b>Salto de fé</button>
+      </div>
+      <div id="actions">
+      <button id="resume"><svg><use href="#ico-play"/></svg><span>Continuar</span></button>
+      <button id="mapButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" d="M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16"/></svg>Voltar ao mapa</button>
+      <button id="again">Recomeçar</button>
+      </div>
+      <button hidden id="replay">Rever o final</button>
+      <a class="back-portal" href="../"><span aria-hidden="true">←</span> Voltar ao portal</a>
+    </section>
+  </div>
+  <div id="ending" hidden role="dialog" aria-modal="true" aria-label="As Aventuras de Noronha — O Tesouro Perdido">
+    <canvas id="scene" role="img" aria-label="Um X surge aos pés do pirata. O baú o lança para o alto. Ao cair nas moedas, ele vê que a bússola aponta para o mar."></canvas>
+    <button id="skip">Pular cena <svg><use href="#ico-play"/></svg></button>
+  </div>
+</main>
+<noscript><div class="no-script">Ative o JavaScript para jogar. <a href="../">Voltar ao portal</a></div></noscript>
+<script src="vendor/matter.min.js"></script>
+<script src="engenho.js"></script>
+<script src="physics.js"></script>
+<script src="vento.js"></script>
+<script src="salto.js"></script>
+<script src="sinal.js"></script>
+<script src="drawing.js"></script>
+<script src="abertura.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
