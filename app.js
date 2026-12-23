@@ -119,7 +119,7 @@ const approved=data.articles
 const poeCover='media/path-of-exile-2.jpg'
 let headline, expiryTimer, filter='Tudo', toastTimer, menuOpen='', currentCover=0
 function credits(){
- showModal('Créditos','<div class="help"><p>Studio Lobo Branco · Jornal de games. Edição de Caio Câmara Moreira.</p>'+
+ showModal('Créditos','<div class="help"><p>Studio Lobo Branco · Tecnologia e jogos. Edição de Caio Câmara Moreira.</p>'+
  '<p>Path of Exile 2 · Arte de Return of the Ancients, do <a href="https://web.poecdn.com/public/news/PressKit.zip"'+exterior+'>kit de imprensa da Grinding Gear Games (ZIP, 548 MB)</a>.</p>'+
  '<p>The Simpsons: Hit &amp; Run · Imagens de divulgação nos canais da <a href="https://blog.activision.com/hitandrunthegame/2026/12/simpsons-hit-and-run-is-coming-back"'+exterior+'>Activision</a>, da <a href="https://store.steampowered.com/app/4231510/The_Simpsons_Hit_Run/"'+exterior+'>Steam</a> e do <a href="https://news.xbox.com/pt-br/2026/12/11/the-simpsons-hit-run-esta-de-volta-na-metade-de-2027/"'+exterior+'>Xbox Wire</a>.</p>'+
  '<p>As imagens dos destaques externos são exibidas a partir dos canais indicados em cada link.</p>'+
@@ -152,7 +152,7 @@ function render(){
   const m=document.createElement('meta');m.name='author';m.content=authorInfo.name;document.head.append(m)
   articleIndex(); prepararAtalhos(item)
  }
- document.title=key==='inicio'?portalName+' · Jornal de games':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
+ document.title=key==='inicio'?portalName+' · Tecnologia e jogos':(main.querySelector('h1,h2')?.textContent||'Notícias')+' · '+portalName
  const canonical=document.querySelector('link[rel=canonical]')
  if(canonical&&!docShelf)canonical.href=new URL(item?item.page:'./',enderecoOriginal||location.href)
  if(schemaNoticia){
@@ -377,7 +377,7 @@ function photos(){
  showModal('The Simpsons: Hit & Run','<div class="photobox"><img src="'+shots[currentCover][0]+'" alt="'+esc(shots[currentCover][1])+'">'+btn('prev','Imagem anterior','left')+btn('next','Próxima imagem','right')+'</div><div class="legend"><span>'+esc(shots[currentCover][1])+'</span><span>'+(currentCover+1)+' / '+shots.length+'</span></div><small>Divulgação / Activision</small>','photos')
 }
 function searchPage(){
- showModal('Buscar no '+portalName,'<label class="searchbox">'+ico('search')+'<input autofocus type="search" placeholder="Jogo, plataforma ou assunto" aria-label="Palavras da busca"></label><div class="matches"></div>','search')
+ showModal('Buscar no '+portalName,'<label class="searchbox">'+ico('search')+'<input autofocus type="search" placeholder="Tecnologia, jogo ou assunto" aria-label="Palavras da busca"></label><div class="matches"></div>','search')
  const f=$('.searchbox input')
  function change(){
  const t=txt(f.value)
