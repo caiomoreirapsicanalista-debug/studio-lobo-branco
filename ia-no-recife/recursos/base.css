@@ -1,0 +1,108 @@
+/* Tipos e cores do Studio Lobo Branco */
+@font-face {
+  font-family: Inter;
+  src: url("../../media/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("../../media/barlow.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --fundo: #0b0e14;
+  --titulo: #f7faff;
+  --texto: #d4dce9;
+  --suave: #a5b2c7;
+  --azul: #7bbeff;
+  --sinal: #4196ff;
+  --marca: #11365f;
+  --linha: #293344;
+  --painel: #131b28;
+  --foco: #8dceff;
+  --largura: 1256px;
+  --margem: clamp(22px, 5.5vw, 96px);
+}
+:root.claro {
+  color-scheme: light;
+  --fundo: #fff;
+  --titulo: #101927;
+  --texto: #25344a;
+  --suave: #4d5e76;
+  --azul: #0757b8;
+  --sinal: #0757b8;
+  --marca: #dceeff;
+  --linha: #d5dfeb;
+  --painel: #f2f7ff;
+  --foco: #0060c5;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, blockquote, figure { margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1rem/1.6 Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 5px; }
+main:focus { outline: none; }
+a { color: var(--azul); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; height: auto; max-width: 100%; }
+.limite { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: auto; }
+.linha, .acoes, .autor, .editoria { display: flex; align-items: center; }
+.linha { justify-content: space-between; gap: 24px; }
+.pular { position: fixed; top: -8em; left: 16px; z-index: 9; padding: 12px; background: var(--fundo); }
+.pular:focus { top: 12px; }
+
+/* Navegação */
+.barra, .rodape { background: #0c0f15; color: white; }
+.barra { border-bottom: 1px solid #273143; }
+.barra .linha { min-height: 84px; }
+.barra a, .rodape a { color: #dae1ee; text-decoration: none; font-size: .925rem; font-weight: 570; }
+.barra #portal { display: flex; align-self: stretch; gap: clamp(20px, 2.55vw, 44px); }
+#portal a { display: flex; align-items: center; position: relative; }
+#portal .atual, .barra a:hover, .rodape a:hover { color: #80bdff; }
+#portal .atual::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: #459bff; }
+.acoes { gap: 4px; }
+.acoes button {
+  padding: 0;
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: #e3edfc;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.acoes button:hover, .acoes button[aria-expanded=true] { color: #89c2ff; background: #202d42; }
+.acoes button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lua, .claro .sol, #menu { display: none; }
+.claro .lua { display: block; }
+
+/* Mantém a leitura em colunas estreitas com o tamanho da letra ampliado. */
+.barra #portal, .barra #portal a, .chamada {min-width:0}
+body {overflow-wrap:anywhere;hyphens:auto}
+.barra .marca, .acoes {flex-shrink:0}
+.barra #portal a {min-inline-size:0}
+.barra #portal {flex-wrap:wrap;row-gap:8px}
+
+/* Cabeçalho do portal nas telas compactas */
+@media (max-width: 1020px) {
+  .barra .linha { flex-wrap: wrap; min-height: 72px; gap: 0; }
+  .barra .marca img { width: 166px; }
+  .barra #portal { order: 3; width: 100%; display: grid; gap: 0; padding-bottom: 12px; }
+  #portal a { min-height: 44px; }
+  #portal .atual::after { display: none; }
+  .com-js #menu { display: grid; }
+  .com-js .barra #portal:not(.aberto) { display: none; }
+}
+
+body #footer + #slb-rever {margin: 6px 0 12px; padding-inline: 0; display: block; width: max-content; max-width: 100%; margin-inline: auto;}
+body #footer + #slb-rever[hidden] {display:none}

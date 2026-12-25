@@ -262,6 +262,21 @@ hr { margin: 44px 0 30px; }
   .botao { color: #000; padding-left: 0; }
 }
 
+.texto .acesso {margin:44px 0 26px;padding:clamp(20px,4vw,32px);border-radius:9px;background:var(--painel);border:1px solid var(--linha)}
+.texto .acesso h2 {margin:10px 0 6px}
+.texto .acesso p {margin:0 0 12px}
+.texto .acesso .rotulo {display:flex;align-items:center;gap:10px;color:var(--azul);font-size:.82rem;letter-spacing:.1em;font-weight:760;text-transform:uppercase}
+.texto .acesso .atalhos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.6rem),1fr));column-gap:2rem;margin-top:1.2em}
+.texto .acesso .ir {font-weight:660;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--azul);padding:12px 0;font-size:1rem;border-top:1px solid var(--linha)}
+.texto .acesso .ir svg {width:18px;flex-shrink:0}
+.texto .acesso .ir,.texto .botao {max-width:100%}
+.barra :focus-visible,.rodape :focus-visible {outline-color:#8dceff}
+
+.texto .acesso .indice-ilustrado{display:inline-block;margin-top:12px;padding:6px 0;font-size:1rem;font-weight:650}
+
+body #footer + #slb-rever {margin: 4px auto 14px;display:block;width:max-content;max-width:100%}
+body #footer + #slb-rever[hidden] {display:none}
+
 </style>
   <script id="edicao" type="application/json">{"articles":[{"id":"12-recife-ia","page":"inia-formacao-inteligencia-artificial-recife.html"}]}</script>
 <link rel="stylesheet" href="preferencias.css?v=60d69d90f4">
@@ -327,6 +342,7 @@ hr { margin: 44px 0 30px; }
           <a href="#recife">O que muda no Recife</a>
           <a href="#calendario">Linha do tempo</a>
           <a href="#acompanhar">Como acompanhar</a>
+          <a href="#guia">Guia IA no Recife</a>
           <a href="#fontes">Fontes</a>
         </nav>
 
@@ -393,6 +409,20 @@ hr { margin: 44px 0 30px; }
             </ul>
             <small>Consulta aos canais de notícias e de formação do Porto Digital em 24 de dezembro de 2026.</small>
           </section>
+          <aside class="acesso" aria-labelledby="guia">
+            <p class="rotulo"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15"/></svg> Guia do Studio</p>
+            <h2 id="guia" tabindex="-1">IA no Recife</h2>
+            <p>Conheça seis organizações do Recife e descubra como a pesquisa em inteligência artificial chega às salas de aula e às empresas.</p>
+            <nav class="atalhos" aria-label="Verbetes do guia IA no Recife">
+              <a class="ir" href="ia-no-recife/inia.html"><span>INIA</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="ir" href="ia-no-recife/porto-digital.html"><span>Porto Digital</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="ir" href="ia-no-recife/cesar.html"><span>CESAR</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="ir" href="ia-no-recife/cin-ufpe.html"><span>CIn-UFPE</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="ir" href="ia-no-recife/cesar-school.html"><span>CESAR School</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="ir" href="ia-no-recife/neurotech.html"><span>Neurotech</span><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </nav>
+            <a class="indice-ilustrado" href="ia-no-recife/">Abrir índice ilustrado <span aria-hidden="true">→</span></a>
+          </aside>
           <footer class="perfil">
             <img src="media/caio-camara-moreira.png" width="64" height="64" alt="">
             <div>
