@@ -108,6 +108,14 @@
       addParagraph('Use as setas para virar. No celular, deslize o dedo sobre o tabuleiro.');
       addParagraph('Cada leão vale um ponto e faz a cobra crescer. Você pode atravessar as bordas pelas passagens livres. Desvie das paredes e do corpo da cobra.');
       addParagraph('Enter inicia a partida. Espaço pausa ou continua.');
+      const link = document.createElement('a');
+      link.href = '../do-link-a-primeira-curva/';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Do link à primeira curva';
+      const note = document.createElement('p');
+      note.append('Como o jogo entende o deslize? ', link, ' (nova aba).');
+      dialogContent.append(note);
     } else if (kind === 'scores') {
       const records = window.CoralGame.records();
       const list = document.createElement('dl');

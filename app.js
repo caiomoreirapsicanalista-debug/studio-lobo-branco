@@ -252,6 +252,7 @@ function hero(a){
  (a.video?'<a class="action ghost" href="'+esc(a.video)+'"'+exterior+'>'+ico('play',17)+'Ver trailer</a>':'')+'</div></div>'+
  (isSim?'<div class="gallerybar">'+btn('prev','Imagem anterior','left')+'<button class="pages" data-action="fotos" aria-label="Abrir galeria de imagens">'+shots.map((x,i)=>'<i class="'+(i===currentCover?'now':'')+'"></i>').join('')+'</button>'+btn('next','Próxima imagem','right')+'</div>':'')+'</div></article>'
 }
+const curvaCoral={title:'Do link à primeira curva',url:'do-link-a-primeira-curva/',category:'Por dentro do jogo',tag:'Cobrinha Coral HTML CSS JavaScript celular navegador deslize placar'}
 function studioGame(){
  return '<section class="wrap section studio-game" aria-label="Jogos do Studio">'+title('Jogos do Studio')+
  '<div class="game-grid">'+studioGames.map(g=>
@@ -259,7 +260,7 @@ function studioGame(){
   '<img src="'+g.image+'" alt="" width="1080" height="600" loading="lazy">'+
   '<div><span class="game-label">'+ico('gamepad',18)+esc(g.genre)+'</span><h3>'+esc(g.title)+'</h3>'+
   '<p id="'+g.id+'-desc">'+esc(g.description)+'</p><span class="action primary">'+ico('play',17)+'Jogar agora</span></div></a>'
- ).join('')+'</div></section>'
+ ).join('')+'</div><a class="ler-curva" href="'+curvaCoral.url+'">'+ico('book',20)+'<span>Por dentro da Cobrinha Coral <b>'+esc(curvaCoral.title)+'</b></span>'+ico('right',18)+'</a></section>'
 }
 function home(){
  const list=approved.filter(x=>x!==(headline||approved[0]))
@@ -381,9 +382,9 @@ function searchPage(){
  const f=$('.searchbox input')
  function change(){
  const t=txt(f.value)
- const items=[...approved,...studioGames,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
+ const items=[...approved,...studioGames,curvaCoral,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
  $('.matches').innerHTML=(items.length?items.map(a=>{
-   if(a===docIssue)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
+   if(a===docIssue||a===curvaCoral)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(studioGames.includes(a))return '<a href="'+a.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+esc(a.title)+'</a>'
    return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
  }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')

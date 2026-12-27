@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Do link à primeira curva · Cobrinha Coral · Studio Lobo Branco</title>
+  <meta name="description" content="Acompanhe uma partida de Cobrinha Coral para descobrir como o navegador recebe o jogo, interpreta um deslize e calcula o primeiro ponto no celular.">
+  <link rel="canonical" href="https://studiolobobranco.com.br/do-link-a-primeira-curva/">
+  <meta name="author" content="Caio Câmara Moreira">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Studio Lobo Branco">
+  <meta property="og:title" content="Do link à primeira curva · Cobrinha Coral">
+  <meta property="og:description" content="Do toque no link ao primeiro ponto, descubra o que o navegador faz no seu celular.">
+  <meta property="og:url" content="https://studiolobobranco.com.br/do-link-a-primeira-curva/">
+  <meta property="og:image" content="https://studiolobobranco.com.br/do-link-a-primeira-curva/arquivos/capa.png">
+  <meta property="og:image:alt" content="Cobrinha Coral em um celular dos anos 2000 diante da paisagem do Recife.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icone.svg">
+  <link rel="stylesheet" href="leitura.css">
+  <script defer src="leitura.js"></script>
+<link rel="stylesheet" href="../preferencias.css?v=60d69d90f4">
+<script defer src="../audiencia.js?v=60d69d90f4" data-edicao="portal"></script>
+<script defer src="../preferencias.js?v=60d69d90f4"></script>
+</head>
+<body id="topo">
+  <svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externo" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="lista" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
+    <symbol id="volta" viewBox="0 0 24 24"><path d="M5 11 12 4l7 7M12 4v16"/></symbol>
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="controle" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1 6c.5 3-2 4-4 2l-2-2H8l-2 2c-2 2-4.5 1-4-2l1-6q1-5 5-5Z"/><path d="M6 11h4M8 9v4M15 12h.1M18 10h.1"/></symbol>
+  </svg>
+  <a class="pular" href="#capitulos">Pular para a reportagem</a>
+  <header class="topo">
+    <div class="margem faixatopo">
+      <a class="marca" href="https://studiolobobranco.com.br/" target="_blank" rel="noopener" aria-label="Studio Lobo Branco, abrir portal em nova aba">
+        <img src="../marcas/intervalo/assinatura-claro.svg" alt="Studio Lobo Branco" width="189" height="40">
+      </a>
+      <nav aria-label="Atalhos">
+        <a class="atalho" href="#indice"><svg aria-hidden="true"><use href="#lista"/></svg>Índice</a>
+        <a class="botao" href="https://studiolobobranco.com.br/cobrinha-coral/" target="_blank" rel="noopener" aria-label="Jogar Cobrinha Coral em nova aba">
+          <svg aria-hidden="true"><use href="#controle"/></svg><span>Jogar<span class="nome"> Cobrinha Coral</span></span><svg class="ext" aria-hidden="true"><use href="#externo"/></svg>
+        </a>
+      </nav>
+    </div>
+    <div class="progresso" aria-hidden="true"></div>
+  </header>
+
+  <main id="conteudo">
+    <article aria-labelledby="titulo">
+      <header class="capa">
+        <div class="margem abertura">
+          <div class="chamada">
+            <div class="editoria"><span class="pixels" aria-hidden="true"></span>Por dentro do jogo</div>
+            <h1 id="titulo">Do link à<br><span>primeira curva</span></h1>
+            <p>Você toca num link e, segundos depois, já está guiando a Cobrinha Coral. O que acontece no seu celular entre um gesto e outro?</p>
+            <div class="autor">
+              <img src="../media/caio-camara-moreira.png" width="42" height="42" alt="">
+              <div><b>Caio Câmara Moreira</b><span>Studio Lobo Branco</span></div>
+            </div>
+          </div>
+          <img class="ilustracao" src="arquivos/praia.svg" width="840" height="528" fetchpriority="high" alt="Ilustração em pixel art de um celular antigo com a cobra tricolor dobrando a esquina em direção ao leão. Ao fundo, o Recife.">
+        </div>
+      </header>
+
+      <div class="miolo">
+        <aside id="indice" tabindex="-1" aria-label="Índice da reportagem">
+          <nav class="sumario" aria-label="Nesta reportagem">
+            <h2>Nesta reportagem</h2>
+            <ol>
+              <li><a href="#link" aria-current="location">Um link na mensagem</a></li>
+              <li><a href="#rede">A viagem pela internet</a></li>
+              <li><a href="#tabuleiro">O tabuleiro ganha vida</a></li>
+              <li><a href="#curva">A primeira curva</a></li>
+              <li><a href="#ponto">O primeiro ponto</a></li>
+            </ol>
+            <a class="fontes-link" href="#fontes">Fontes e referências</a>
+          </nav>
+        </aside>
+        <div class="texto" id="capitulos" tabindex="-1">
+          <section aria-labelledby="link">
+            <h2 id="link" tabindex="-1"><span class="num" aria-hidden="true">01</span>Um link na mensagem</h2>
+            <p>“Duvido que você bata meu recorde.” Um amigo manda a provocação e, logo abaixo, um link para a Cobrinha Coral. Se vocês abrirem o mesmo link, vão ver o mesmo placar?</p>
+            <p>A resposta começa no que foi compartilhado. Seu amigo enviou o endereço do jogo. Repare nas três partes desse endereço.</p>
+            <figure class="endereco">
+              <div class="url"><span>https://</span><b>studiolobobranco.com.br</b><em>/cobrinha-coral/</em></div>
+              <figcaption><span>Conexão segura</span><span>Nome do site</span><span>Caminho do jogo</span></figcaption>
+            </figure>
+            <p>O nome do site indica a quem dirigir o pedido. O caminho identifica o que você quer abrir naquele site. É assim que um amigo consegue levar você direto ao tabuleiro, sem passar pela capa do portal.</p>
+            <h3>Antes do celular, um problema no laboratório</h3>
+            <p>Em 1989, no CERN, o laboratório europeu de física de partículas, Tim Berners-Lee procurava uma maneira de compartilhar informações entre pesquisadores que usavam computadores diferentes. Uma referência num documento poderia levar o leitor a outro documento com um clique.</p>
+            <blockquote cite="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/WhatIs.html">
+              <p>“Hipertexto é um texto que contém links para outros textos.”</p>
+              <footer>Tradução de <cite><a lang="en" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/WhatIs.html" rel="noopener" target="_blank">What is HyperText?</a></cite>, no arquivo histórico do W3C.</footer>
+            </blockquote>
+            <p>No fim de 1990, o primeiro navegador e o primeiro servidor da Web já funcionavam no CERN. A internet ligava computadores. A Web permitia seguir ligações entre documentos nessa rede. Foi nesse contexto que surgiu o HTML, a linguagem que marca, entre outras coisas, qual trecho de uma página leva a outro endereço.</p>
+            <p>Hoje, esse mesmo princípio leva você de uma conversa a um jogo.</p>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+          <hr>
+          <section aria-labelledby="rede">
+            <h2 id="rede" tabindex="-1"><span class="num" aria-hidden="true">02</span>A viagem pela internet</h2>
+            <p>Imagine a primeira visita, com o navegador sem uma cópia do jogo. Agora ele assume o papel de <strong>cliente</strong>, o programa que pede um recurso. Do outro lado, o <strong>servidor</strong> é o programa que recebe o pedido e prepara a resposta.</p>
+            <ol class="passos">
+              <li><strong>Encontrar o destino.</strong> Se o endereço de rede ainda não estiver guardado, o celular consulta o <abbr title="Sistema de Nomes de Domínio">DNS</abbr>, o sistema que associa o nome do site a um endereço de rede, chamado IP.</li>
+              <li><strong>Fazer o pedido.</strong> O navegador estabelece uma conexão protegida e usa o protocolo HTTPS para pedir a página em <code>/cobrinha-coral/</code>. A proteção ajuda a impedir que terceiros leiam ou alterem a resposta no caminho.</li>
+              <li><strong>Ler a resposta.</strong> O servidor devolve o documento HTML. Conforme o navegador o lê, encontra os endereços de outros arquivos e pode pedir vários deles em paralelo.</li>
+            </ol>
+            <figure class="troca">
+              <div class="diagrama" aria-hidden="true">
+                <div class="ponta"><svg viewBox="0 0 36 40"><rect x="8" y="2" width="20" height="36" rx="4"/><path d="M15 6h6m-5 27h4"/></svg>Celular</div>
+                <div class="vias"><span>Pedido do jogo</span><i></i><i></i><span>Documento HTML</span></div>
+                <div class="ponta"><svg viewBox="0 0 36 40"><rect x="2" y="5" width="32" height="13" rx="2"/><rect x="2" y="22" width="32" height="13" rx="2"/><path d="M8 11h1m-1 17h1m10-17h9m-9 17h9"/></svg>Servidor</div>
+              </div>
+              <figcaption>Na primeira troca, o celular pede a página e recebe o HTML. O navegador faz outros pedidos para buscar os recursos indicados nele.</figcaption>
+            </figure>
+            <h3>Por que a segunda visita pode ser mais rápida?</h3>
+            <p>O navegador pode guardar cópias de arquivos em um espaço chamado <i>cache</i>. Se uma cópia ainda estiver válida, ele pode usá-la de novo. Se precisar confirmar que o arquivo continua igual, pode perguntar ao servidor e receber apenas a confirmação, sem baixar o conteúdo inteiro.</p>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+          <hr>
+          <section aria-labelledby="tabuleiro">
+            <h2 id="tabuleiro" tabindex="-1"><span class="num" aria-hidden="true">03</span>O tabuleiro ganha vida</h2>
+            <p>Olhe para o botão <strong>Jogar</strong>. O texto, a aparência e a reação ao toque parecem uma coisa só. Na Cobrinha Coral, cada parte vem de uma tecnologia diferente.</p>
+            <ul class="tecnologias">
+              <li><span>HTML</span><div><strong>O que existe na página</strong><p>Identifica o botão, os modos de jogo e o placar. Também reserva uma área para desenhar, chamada <code>canvas</code>. É como entregar uma folha de papel ainda em branco.</p></div></li>
+              <li><span>CSS</span><div><strong>Como tudo cabe na tela</strong><p>Define cores, tamanhos e posições. No celular, permite que o tabuleiro ocupe a largura disponível sem perder a proporção.</p></div></li>
+              <li><span>JS</span><div><strong>O que acontece ao jogar</strong><p>O JavaScript desenha a cobra e o leão. Quando você toca em Jogar, ele inicia a partida, recebe os comandos e atualiza a imagem a cada passo.</p></div></li>
+            </ul>
+            <p>O tabuleiro tem 24 colunas e 14 linhas. No desenho original, cada casa mede 20 por 20 pixels, uma área de 400 px<sup>2</sup>. Mesmo que o CSS encolha a imagem no celular, a regra continua usando as mesmas 336 casas.</p>
+            <p>Isso explica por que <mark>mudar o tamanho da tela não encurta o caminho até o leão</mark>. A casa que você vê menor ainda vale um passo.</p>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+          <hr>
+          <section aria-labelledby="curva">
+            <h2 id="curva" tabindex="-1"><span class="num" aria-hidden="true">04</span>A primeira curva</h2>
+            <p>Escolha <strong>Campo aberto</strong> e toque em <strong>Jogar</strong>. A cobra sai para a direita. Deslize o dedo para cima no tabuleiro e levante-o. O jogo guarda a nova direção. Só no próximo passo a cabeça sobe uma casa.</p>
+            <p>Na partida, o jogo programa o próximo passo para cerca de 210 milissegundos depois, pouco mais de um quinto de segundo. Aqui você controla o tempo. Use os botões para ver o que acontece em quatro momentos da jogada.</p>
+            <figure class="replay" aria-label="Demonstração da primeira curva">
+              <div class="console">
+                <div class="painel"><span>Campo aberto</span><span>Pontos <b id="valor">000</b></span></div>
+                <img id="quadro" width="600" height="228" src="arquivos/passo-0.svg" alt="A cobra se move para a direita e o leão está duas casas acima.">
+              </div>
+              <figcaption>
+                <div id="descricao" aria-live="polite" aria-atomic="true">
+                  <strong><span id="etapa">1/4</span> <span id="momento">Antes do gesto</span></strong>
+                  <p id="legenda">A cobra segue para a direita. O placar está em zero.</p>
+                </div>
+                <div class="botoes" hidden>
+                  <button type="button" id="anterior" aria-label="Passo anterior" disabled><svg aria-hidden="true"><use href="#seta"/></svg></button>
+                  <button class="botao" id="avancar" type="button"><span>Simular o deslize</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
+                </div>
+              </figcaption>
+              <noscript><p>Ao deslizar, a direção muda. No primeiro avanço, a cobra sobe e não pontua. No seguinte, chega ao leão e soma um ponto.</p></noscript>
+            </figure>
+            <p>O código que interpreta o gesto já está no celular. Ele também faz duas verificações. A cobra não pode dar meia-volta sobre o próprio corpo e só aceita uma mudança de direção por passo. Dois comandos muito rápidos podem parecer um só.</p>
+            <details class="detalhe">
+              <summary>Como o jogo distingue um toque de um deslize?</summary>
+              <div>
+                <h3>O início e o fim do gesto</h3>
+                <p>Quando você encosta o dedo, o jogo anota a posição inicial. Quando você o levanta, compara a posição final com a primeira.</p>
+                <h4>Os dois eixos da tela</h4>
+                <p>O valor de <i>x</i> aumenta para a direita e o de <i>y</i> aumenta para baixo. A diferença entre duas posições informa a distância e o sentido do movimento.</p>
+                <h5>O deslocamento vertical</h5>
+                <p>Se a distância nos dois eixos ficar abaixo de 12 pixels de CSS, o jogo ignora o gesto. Fora desse caso, ele usa o deslocamento de maior distância. Em caso de empate, a versão atual escolhe o eixo vertical.</p>
+                <h6>Exemplo com 30 pixels</h6>
+                <p>Com o dedo na mesma coluna, a altura inicial é <i>y</i><sub>0</sub> = 180 e a final é <i>y</i><sub>1</sub> = 150. A diferença é 150 − 180 = −30. Como o valor diminuiu, o dedo subiu.</p>
+              </div>
+            </details>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+          <hr>
+          <section aria-labelledby="ponto">
+            <h2 id="ponto" tabindex="-1"><span class="num" aria-hidden="true">05</span>O primeiro ponto</h2>
+            <p>Na primeira casa depois da curva, o placar ainda marca <strong>000</strong>. A cabeça avançou e a ponta da cauda saiu do lugar. A cobra continua com o mesmo comprimento.</p>
+            <p>Um passo depois, a cabeça chega à casa do leão. Dessa vez, o jogo mantém a ponta da cauda, soma um ponto e escolhe outra casa livre para o próximo leão. A cobra cresce e o placar passa para <strong>001</strong>.</p>
+            <p><strong>Quem fez a conta foi o navegador do celular.</strong> O servidor entregou o código das regras. A cada passo, o JavaScript que já está rodando compara a posição da cabeça com a do leão. Ele não precisa pedir uma página nova para saber se você marcou.</p>
+            <h3>E o recorde do seu amigo?</h3>
+            <p>Vocês abrem o mesmo jogo, cada um com seu placar. Toda partida começa em zero. Quando você supera sua melhor pontuação, o jogo tenta guardar o recorde daquele modo no armazenamento local do navegador.</p>
+            <p>O mesmo link aberto em outro aparelho ou navegador pode mostrar um recorde diferente. Apagar os dados do site também pode apagar essa marca.</p>
+            <p>O link trouxe o desafio. Para provar quantos pontos fez, seu amigo ainda vai ter que mandar o print.</p>
+            <a class="botao concluir" target="_blank" rel="noopener" href="https://studiolobobranco.com.br/cobrinha-coral/"><svg aria-hidden="true"><use href="#controle"/></svg>Jogar Cobrinha Coral<svg class="ext" aria-hidden="true"><use href="#externo"/></svg></a>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+          <hr>
+          <section class="bibliografia" aria-labelledby="fontes">
+            <h2 id="fontes" tabindex="-1">Fontes e referências</h2>
+            <p>Os links externos abrem em outra aba.</p>
+            <ul>
+              <li><a target="_blank" rel="noopener" href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web">CERN · Uma breve história da Web</a></li>
+              <li><a target="_blank" rel="noopener" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/WhatIs.html">W3C · O que é hipertexto, em documento de 1992</a></li>
+              <li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN · Como a Web funciona</a></li>
+              <li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Caching">MDN · Como o navegador reutiliza respostas</a></li>
+              <li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN · Armazenamento local</a></li>
+              <li><a target="_blank" rel="noopener" href="https://studiolobobranco.com.br/cobrinha-coral/game.js?v=slb1">Cobrinha Coral · Gestos, desenho e recordes</a></li>
+              <li><a target="_blank" rel="noopener" href="https://studiolobobranco.com.br/cobrinha-coral/engine.js">Cobrinha Coral · Regras de movimento e pontuação</a></li>
+            </ul>
+            <details class="detalhe caderno">
+              <summary>Caderno de HTML · Como esta página foi escrita</summary>
+              <div>
+                <h3>A função de uma marcação</h3>
+                <p>O índice usa links para endereços dentro da mesma página. Por exemplo, <code>href="#curva"</code> aponta para o título com <code>id="curva"</code>. É por isso que você pode pular direto à explicação do gesto.</p>
+                <p>Na revisão de um texto, cada marca também conta uma história. Num rascunho, <u class="erro">navegadro</u> tem um erro de digitação. Na frase revisada, usamos a marca de exclusão para registrar a correção de uma ideia.</p>
+                <p>Quem calcula o ponto é <del>o servidor</del> <ins>o navegador</ins>.</p>
+                <h3>Uma cor, duas épocas</h3>
+                <p>Em páginas antigas, era comum indicar a cor dentro do próprio texto. Compare os dois exemplos.</p>
+                <p><small>Exemplo histórico, obsoleto</small><br><span class="cor-exemplo">Cobrinha Coral</span> · <code>&lt;font color="#115ee2"&gt;</code></p>
+                <p><small>Forma atual, com CSS</small><br><span class="cor-exemplo">Cobrinha Coral</span> · <code>color: #115ee2</code></p>
+                <p>A marcação antiga aparece somente nesta demonstração. Hoje, uma regra de estilo pode mudar a cor em toda a página sem reescrever o texto.</p>
+                <p><a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features" target="_blank" rel="noopener">HTML Standard · Elementos obsoletos</a></p>
+                <p><a href="https://github.com/digitalinnovationone/trilha-html-modulo-1" target="_blank" rel="noopener">DIO · Primeiro desafio da Formação HTML Web Developer</a></p>
+              </div>
+            </details>
+            <a class="retorno" href="#indice"><svg aria-hidden="true"><use href="#volta"/></svg>Voltar ao índice</a>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="fim" id="footer">
+    <div class="margem">
+      <a href="https://studiolobobranco.com.br/" target="_blank" rel="noopener"><img src="../marcas/intervalo/assinatura-claro.svg" alt="Studio Lobo Branco" width="165" height="35"></a>
+      <a href="#topo">Voltar ao topo <svg aria-hidden="true"><use href="#volta"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
