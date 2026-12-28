@@ -37,6 +37,8 @@ footer a{display:inline-block}footer a:hover{text-decoration:underline}
 <script>
 try {if(localStorage.getItem("replay:tema")==="claro"){ document.documentElement.classList.add("claro"); document.documentElement.dataset.theme="claro"; }} catch {}
 </script>
+<link rel="stylesheet" href="agenda/atalho.css">
+<script defer src="agenda/agenda.js"></script>
 <link rel="stylesheet" href="../preferencias.css?v=60d69d90f4">
 <script defer src="../audiencia.js?v=60d69d90f4" data-edicao="portal"></script>
 <script defer src="../preferencias.js?v=60d69d90f4"></script>
@@ -45,6 +47,12 @@ try {if(localStorage.getItem("replay:tema")==="claro"){ document.documentElement
 <header><a href="../"><img src="../marcas/intervalo/assinatura-escuro.svg" alt="Studio Lobo Branco"></a><p>Guia de tecnologia</p></header>
 <main id="conteudo">
 <h1>IA no <span>Recife</span></h1>
+<a id="ag-link" href="agenda/">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="4"/><path d="M10 3v6m12-6v6M3 13h26M10 18h2m4 0h1m4 0h1m-12 5h2m4 0h1"/></svg>
+  <span><strong>Agenda de encontros</strong><span>Datas, locais e inscrições para eventos de IA no Recife.</span></span>
+  <b>Ver agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+</a>
+
 <nav aria-label="Índice ilustrado do guia">
 <ol>
 <li><a href="inia.html"><img src="recursos/recife.svg" alt=""><span class="nome">INIA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></li>

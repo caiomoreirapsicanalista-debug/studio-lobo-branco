@@ -1,0 +1,33 @@
+main { container: guia / inline-size }
+#ag-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: clamp(22px, 3vw, 36px);
+  padding: 17px clamp(16px, 2vw, 26px);
+  background: linear-gradient(108deg, var(--marca), var(--painel));
+  border-radius: 8px;
+  color: var(--texto);
+  font-size: .93rem;
+  line-height: 1.45;
+}
+#ag-link strong { display:block; color:var(--titulo); font-size:1.23rem; letter-spacing:-.02em; margin-bottom:2px }
+#ag-link svg { stroke:currentColor; stroke-linejoin:round; stroke-linecap:round }
+#ag-link > svg { width:2.45rem; height:2.45rem; color:var(--azul) }
+#ag-link b { display:inline-flex; gap:10px; align-items:center; justify-content:center; min-height:44px; padding:10px 17px; background:var(--azul); color:var(--fundo); border-radius:6px }
+#ag-link:hover b { text-decoration:underline; text-underline-offset:.2em }
+@media(max-width:40rem) {
+  #ag-link { grid-template-columns:auto 1fr; gap:12px; font-size:.86rem }
+  #ag-link strong { font-size:1.08rem }
+  #ag-link > svg { width:1.75rem; height:1.75rem; align-self:start }
+  #ag-link b { grid-column:2; justify-self:start }
+}
+@container guia (max-width:34rem) {
+  #ag-link { grid-template-columns:auto 1fr }
+  #ag-link b { grid-column:2; justify-self:start }
+}
+@container guia (max-width:20rem) {
+  #ag-link { display:flex; flex-direction:column; align-items:flex-start }
+  #ag-link > svg { display:none }
+}

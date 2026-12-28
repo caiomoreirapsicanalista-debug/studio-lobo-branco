@@ -1,0 +1,143 @@
+.agenda {
+  width: min(92%, 1090px);
+  container: agenda / inline-size;
+  margin: auto;
+  color: var(--titulo);
+  line-height: 1.48;
+  hyphens: none;
+}
+.agenda .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.agenda button, .agenda select { color:inherit; font:inherit; cursor:pointer }
+.agenda button { border:none; background:none; padding:0 }
+.agenda svg {
+  width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.9;
+  stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;
+}
+.agenda header, .agenda footer {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:16px; padding:20px 0;
+}
+.agenda header { border-bottom:1px solid var(--linha) }
+.agenda .home { margin-right:auto }
+.agenda header img { width:175px }
+.agenda .home img + img, .claro .agenda .home img:first-child { display:none }
+.claro .agenda .home img + img { display:block }
+.agenda header > span { font-size:.74rem; font-weight:670; letter-spacing:.13em; text-transform:uppercase; color:var(--texto) }
+#tema { display:grid; place-items:center; border-radius:50%; width:44px; height:44px; font-size:1.13rem; color:var(--azul); background:var(--painel) }
+#tema:hover { background:var(--marca) }
+.agenda .hero {
+  display:grid; grid-template-columns:1fr 36%; align-items:center;
+  border-bottom:1px solid var(--linha); gap:24px; padding:26px 0;
+}
+.agenda .hero img { width:100%; height:168px; object-fit:cover; object-position:center 50%; border-radius:8px }
+.agenda h1 { font:800 clamp(2.4rem,4.55vw,3.8rem)/1.04 Barlow,Arial,sans-serif; letter-spacing:-.024em; margin:4px 0 12px }
+.agenda .back { font-size:.93rem; font-weight:650; min-height:42px; display:inline-flex; align-items:center; gap:7px; text-decoration:none }
+.agenda .back:hover { text-decoration:underline }
+.agenda .hero p { font-size:.97rem; color:var(--texto) }
+#controls {
+  display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  padding:15px 0; border-bottom:1px solid var(--linha); font-size:.92rem;
+}
+#controls select {
+  background:var(--painel); border:1px solid var(--suave);
+  min-height:44px; padding:6px 10px; border-radius:6px; max-width:100%; font-weight:550;
+}
+#controls label { display:flex; align-items:center; gap:10px; font-weight:620; flex-wrap:wrap; max-width:100% }
+#count { font-weight:530; color:var(--texto) }
+.agenda noscript { display:block; margin:1rem 0; color:var(--texto) }
+#list { padding:0; list-style:none }
+#list li {
+  display:grid; grid-template-columns:6.5rem minmax(0,1fr) minmax(13rem,26%);
+  gap:clamp(18px,2vw,30px); padding:28px 0; border-bottom:1px solid var(--linha); align-items:start;
+}
+.agenda .date { color:var(--azul); border-right:1px solid var(--linha) }
+.agenda .date b { display:block; font:800 3.5rem/.96 Barlow,Arial,sans-serif; letter-spacing:-.02em }
+.agenda .date .range { font-size:2.12rem; margin-top:6px }
+.agenda .date span[aria-hidden] { display:block; font-size:.83rem; font-weight:740; letter-spacing:.06em; margin-top:7px; text-transform:uppercase }
+.agenda h2 { font-size:clamp(1.21rem,2.1vw,1.52rem); line-height:1.2; letter-spacing:-.028em; margin-bottom:12px }
+.agenda .tag { font-size:.82rem; font-weight:690; color:var(--azul); margin-bottom:5px }
+.agenda .line { display:flex; gap:8px; align-items:flex-start; font-size:.98rem; margin-top:6px; color:var(--texto) }
+.agenda .line svg { margin-top:.15em; color:var(--azul) }
+.agenda .note { margin-top:11px; font-size:.925rem; color:var(--suave); max-width:59ch }
+.agenda .act { align-self:center }
+.agenda .act p { margin-bottom:13px; font-size:.91rem; color:var(--texto) }
+.agenda .act b { display:block; color:var(--titulo); margin-bottom:4px; font-size:1.02rem; letter-spacing:-.017em }
+.agenda .periodo { display:block; margin-bottom:5px }
+.agenda .cta {
+  background:var(--azul); color:var(--fundo); font-weight:720; font-size:.94rem;
+  padding:11px 17px; min-height:46px; display:inline-flex; align-items:center;
+  gap:10px; justify-content:center; text-decoration:none; border-radius:6px;
+}
+.agenda .cta:hover { text-decoration:underline; text-underline-offset:3px }
+.agenda .links { margin:8px 0 -6px; font-size:.89rem; display:flex; gap:0 20px; flex-wrap:wrap }
+.agenda .links a { display:inline-flex; align-items:center; min-height:36px; font-weight:550 }
+#empty { padding:36px 0; border-bottom:1px solid var(--linha) }
+#reset { margin-top:16px }
+.agenda footer { font-size:.87rem; color:var(--suave); padding-bottom:30px }
+@media (max-width:48rem) {
+  .agenda header { padding:13px 0; gap:11px }
+  .agenda header img { width:144px }
+  .agenda header > span { font-size:.66rem; letter-spacing:.07em }
+  .agenda .hero { grid-template-columns:1fr 30%; gap:10px; padding:10px 0 19px }
+  .agenda .hero img { height:130px }
+  .agenda .hero p { font-size:.9rem }
+  #controls { font-size:.87rem }
+  #list li { grid-template-columns:4.1rem minmax(0,1fr); gap:15px; padding:23px 0 }
+  .agenda .date b { font-size:2.85rem }
+  .agenda .date span[aria-hidden] { font-size:.77rem; letter-spacing:.03em; max-width:2.5rem }
+  .agenda .date .range { font-size:1.4rem }
+  .agenda .act { grid-column:2 }
+  .agenda .act p { margin-bottom:10px }
+  .agenda .tag { font-size:.79rem }
+  .agenda .line, .agenda .note { font-size:.925rem }
+  .agenda .cta { width:100% }
+}
+@media (max-width:34rem) {
+  .agenda { width:91% }
+  .agenda .hero { grid-template-columns:1fr }
+  .agenda .hero img { display:none }
+  .agenda .hero h1 { font-size:clamp(1.8rem,8.6vw,2.5rem); margin:2px 0 9px }
+  .agenda .date span[aria-hidden] { margin-top:4px }
+  #controls { padding:11px 0 }
+  #controls label { gap:7px }
+  .agenda .line svg { width:1em }
+  .agenda .line { gap:6px }
+  #list li { gap:14px; grid-template-columns:3.7rem minmax(0,1fr) }
+  #count { font-size:.81rem }
+  .agenda .links { gap:0 14px }
+  .agenda footer { gap:5px }
+}
+@media(max-width:23rem) {
+  .agenda header > span { display:none }
+}
+/* A largura útil em rem também acompanha o aumento isolado da fonte. */
+@container agenda (max-width:44rem) {
+  #list li { grid-template-columns:4.1rem minmax(0,1fr); gap:15px }
+  .agenda .date b { font-size:2.85rem }
+  .agenda .date span[aria-hidden] { max-width:2.55rem; letter-spacing:0 }
+  .agenda .date .range { font-size:1.38rem }
+  .agenda .act { grid-column:2 }
+  .agenda .cta { width:100% }
+}
+@container agenda (max-width:31rem) {
+  .agenda .hero { grid-template-columns:1fr }
+  .agenda .hero img { display:none }
+  #list li { grid-template-columns:3.7rem minmax(0,1fr); gap:14px }
+}
+@container agenda (max-width:18rem) {
+  #list li { grid-template-columns:minmax(0,1fr) }
+  .agenda .act { grid-column:1 }
+  .agenda .date { border:none; display:flex; align-items:center; gap:.75rem }
+  .agenda .date .range { font-size:1.7rem }
+  .agenda .date span[aria-hidden] { margin:0; max-width:none }
+  .agenda .hero h1 { font-size:1.65rem }
+  .agenda header > span { display:none }
+  .agenda .line svg { width:.9em }
+}
