@@ -562,3 +562,62 @@ form .warning{font-weight:650;color:var(--accent);margin:12px 0}
 }
 @media(max-width:375px){.quick-links a{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.story *, .front-lead *, .latest *{transition:none!important;scroll-behavior:auto!important}}
+
+/* IA no Recife · atalhos comuns à capa, à editoria e às notícias */
+.rec-static {display:flex;align-items:center;gap:8px 24px;min-height:62px;flex-wrap:wrap;color:#d9ebff}
+.rec-static a {padding:10px 0}
+.bar:has([data-action="recife"]){gap:clamp(14px,2.3vw,42px)}
+.bar:has([data-action="recife"]) nav{gap:clamp(14px,1.65vw,30px)}
+#drop.recife{width:min(100%,294px)}
+#drop .rec-links,#drop.menu .rec-links{display:grid;grid-template-columns:1fr;--focus:var(--accent)}
+#drop .rec-links a,.rec-panel .rec-links a{
+ display:flex;align-items:center;gap:12px;min-height:46px;color:var(--fg);
+ font-size:.94rem;font-weight:620;line-height:1.4;letter-spacing:-.015em
+}
+.rec-links svg{flex:none;color:var(--accent)}
+.rec-links svg:last-child{margin-left:auto}
+#drop .rec-links a:focus-visible,#drop .rec-links a:hover{outline-offset:-2px;background:var(--hover);color:var(--accent)}
+.rec-panel{
+ display:grid;grid-template-columns:clamp(182px,20vw,300px) 1fr minmax(260px,26%);
+ gap:clamp(18px,2.3vw,40px);align-items:center;isolation:isolate;
+ border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+ margin-block:clamp(18px,2vw,32px);color:var(--fg)
+}
+.rec-panel>img{width:100%;height:100%;min-height:140px;max-height:178px;object-fit:cover;object-position:50% 58%}
+.rec-copy{padding-block:16px}
+.rec-panel .rec-copy h2{font:800 clamp(1.8rem,2.6vw,2.5rem)/1.04 Barlow,Inter,sans-serif;letter-spacing:-.025em;margin:0;color:var(--fg)}
+.rec-copy p{font-size:.97rem;line-height:1.5;max-width:51ch;margin:8px 0 0;color:var(--soft);text-wrap:pretty}
+.rec-panel .rec-links{padding:8px clamp(14px,1.6vw,24px) 8px 0}
+.rec-panel .rec-links a{padding:12px 8px}
+.rec-panel .rec-links a+a{border-top:1px solid var(--line)}
+.rec-panel .rec-links a:is(:hover,:focus-visible){background:var(--hover);color:var(--accent);outline-offset:-2px;border-radius:5px}
+.foot .footer-links{flex-wrap:wrap;row-gap:12px}
+.foot .footer-links a{display:inline-flex;align-items:center;min-height:32px}
+@media(min-width:961px) and (max-width:1100px){
+ .bar:has([data-action="recife"]) nav{display:none}
+ .bar:has([data-action="recife"]) .hamb{display:grid}
+}
+@media(min-width:1101px) and (max-width:1230px){
+ .bar:has([data-action="recife"]) nav{gap:14px}
+ .bar:has([data-action="recife"]) .navitem{font-size:14px}
+}
+@media(max-width:840px){
+ .rec-panel{grid-template-columns:1fr 34%;gap:0;padding:0}
+ .rec-panel .rec-copy{grid-area:1/1;padding:18px}
+ .rec-panel>img{grid-area:1/2;min-height:0;height:100%;max-height:none;object-position:65% center}
+ .rec-panel .rec-links{grid-column:1/-1;display:flex;gap:16px;padding:5px 12px;border-top:1px solid var(--line)}
+ .rec-panel .rec-links a{flex:1}
+ .rec-panel .rec-links a+a{border:0}
+}
+@media(max-width:620px){
+ .rec-panel{grid-template-columns:1fr}
+ .rec-panel>img{grid-area:1/1;height:clamp(98px,31vw,170px);object-position:50% 54%}
+ .rec-panel .rec-copy{grid-area:2/1;padding:15px 18px}
+ .rec-copy p{font-size:.9rem}
+ .rec-panel .rec-links{display:block;padding:0 16px}
+ .rec-panel .rec-links a{padding:13px 2px}
+ .rec-panel .rec-links a+a{border-top:1px solid var(--line)}
+ .bar:has([data-action="recife"]){gap:5px}
+ .foot .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+ .foot .footer-links button{text-align:left}
+}

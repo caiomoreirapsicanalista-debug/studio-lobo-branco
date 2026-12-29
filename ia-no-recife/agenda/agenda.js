@@ -58,6 +58,7 @@
     for (const row of rows) {
       const months = row.dataset.meses.split(' ')
       const ended = now >= Date.parse(row.dataset.fim)
+      for (const dia of row.querySelectorAll('[data-ate]')) dia.hidden = now >= Date.parse(dia.dataset.ate)
       if (!ended) {
         total++
         months.forEach(m => available.add(m))

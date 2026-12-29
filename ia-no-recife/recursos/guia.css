@@ -8,7 +8,10 @@ a:focus-visible,button:focus-visible{outline-offset:4px;border-radius:3px}
 .barra .marca img{min-width:132px}
 .abertura-guia{display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:clamp(30px,4vw,70px);padding:clamp(36px,3.4vw,54px) 0 clamp(29px,2.7vw,46px);border-bottom:1px solid var(--linha)}
 .colecao,.etiqueta{display:flex;align-items:center;gap:11px;text-transform:uppercase;letter-spacing:.119em;font-size:.8rem;line-height:1.45;font-weight:745}
-.colecao{color:var(--azul)}
+.colecao{color:var(--azul);flex-wrap:wrap}
+.colecao a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.colecao a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:360px){.colecao i,.colecao svg{display:none}.apresentacao .colecao{column-gap:16px;row-gap:0}}
 .colecao i{height:1.5px;width:30px;background:var(--sinal)}
 .colecao svg{width:20px}
 .apresentacao{padding-bottom:12px}

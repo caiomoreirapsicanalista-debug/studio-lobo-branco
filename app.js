@@ -101,6 +101,38 @@ function playLinks(){
 }
 
 const coverMark='marcas/intervalo/simbolo-escuro.svg'
+// Os encontros mudam diariamente. O portal aponta para o calendário vivo, sem copiar datas.
+const recife=(()=>{
+ const base='ia-no-recife/'
+ const href=path=>base+path+(location.protocol==='file:' && (!path||path.endsWith('/'))?'index.html':'')
+ const places=[
+  ['INIA','inia','Instituto Nacional de Inteligência Artificial'],
+  ['Porto Digital','porto-digital','Parque tecnológico'],
+  ['CESAR','cesar','Centro de Estudos e Sistemas Avançados do Recife'],
+  ['CIn-UFPE','cin-ufpe','Centro de Informática da Universidade Federal de Pernambuco'],
+  ['CESAR School','cesar-school','Ensino e formação'],
+  ['Neurotech','neurotech','Análise de dados']
+ ]
+ const entries=[
+  {title:'Guia de instituições',category:'IA no Recife',tag:'guia de IA no Recife organizações pesquisa tecnologia inteligência artificial Pernambuco',url:href('')},
+  {title:'Agenda de encontros',category:'IA no Recife',tag:'agenda de IA no Recife encontros eventos oficinas cursos congressos inscrições calendário inteligência artificial Pernambuco',url:href('agenda/')},
+  ...places.map(([title,slug,tag])=>({title,category:'IA no Recife · Verbete',tag,url:href(slug+'.html')}))
+ ]
+ const [guide,agenda]=entries
+ const link=(a,icon)=>'<a href="'+a.url+'">'+ico(icon,21)+'<span>'+a.title+'</span>'+ico('right',16)+'</a>'
+ const links='<div class="rec-links">'+link(guide,'book')+link(agenda,'calendar')+'</div>'
+ const panel='<section class="rec-panel" aria-labelledby="local-title"><img src="'+base+'recursos/recife.svg" alt="" width="1600" height="1000">'+
+  '<div class="rec-copy"><h2 id="local-title">IA no Recife</h2><p>Conheça quem faz inteligência artificial na cidade e onde participar dos próximos encontros.</p></div>'+links+'</section>'
+ const footer='<a href="'+guide.url+'">Guia IA no Recife</a><a href="'+agenda.url+'">Agenda de IA</a>'
+ function search(term){
+  const words=term.split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['de','da','do','no','na','em'].includes(x))
+  return words.length?entries.filter(a=>{
+   const keys=txt(a.title+' '+a.category+' '+a.tag).split(/[^a-z0-9]+/)
+   return words.every(w=>keys.some(s=>s.startsWith(w)))
+  }):[]
+ }
+ return {links,footer,entries,search,panel}
+})()
 function signatureLogo(onLight=false){
  const src='marcas/intervalo/assinatura-'+(onLight?'claro':'escuro')+'.svg'
  return '<a class="logo signature-mark intervalo" href="#inicio" aria-label="'+portalName+', página inicial"><img src="'+src+'" alt="" fetchpriority="high"></a>'
@@ -147,6 +179,8 @@ function render(){
  menuOpen='';menu()
  const pages={documentarios:()=>docShelf,inicio:home,autor:authorPage,noticias:collection,editoria:collection,salvos:collection,radar:collection,materia:()=>article(item)}
  main.innerHTML=Object.hasOwn(pages,key)?pages[key]():home()
+ if(key==='inicio')main.querySelector('.front-lead')?.insertAdjacentHTML('afterend','<div class="wrap">'+recife.panel+'</div>')
+ if(key==='editoria'&&txt(arg())==='inteligencia artificial')main.querySelector('.filters')?.insertAdjacentHTML('afterend',recife.panel)
  document.querySelector('meta[name="author"]')?.remove()
  if(main.querySelector('.story,.author-header')){
   const m=document.createElement('meta');m.name='author';m.content=authorInfo.name;document.head.append(m)
@@ -199,12 +233,16 @@ function menu(){
   const nav=(url,t)=>'<a class="navitem '+(current===url?'active':'')+'" '+(current===url?'aria-current="page" ':'')+'href="#'+url+'">'+t+'</a>'
   const light=document.documentElement.dataset.theme==='claro'
   topbar.innerHTML='<div class="wrap bar">'+signatureLogo()+'<nav aria-label="Navegação">'+nav('inicio','Início')+nav('noticias','Notícias')+
-  '<button class="navitem '+(current==='editoria'?'active':'')+'" aria-expanded="false" data-action="editorias">Editorias '+ico('down',15)+'</button>'+
+  '<button class="navitem '+(current==='editoria'?'active':'')+'" aria-controls="drop" aria-expanded="false" data-action="editorias">Editorias '+ico('down',15)+'</button>'+
+  (recife?'<button class="navitem" aria-expanded="false" aria-controls="drop" data-action="recife">IA no Recife '+ico('down',15)+'</button>':'')+
   docNav()+nav('radar','No radar')+'<button class="navitem play-link" data-action="jogar" aria-expanded="false" aria-controls="drop">'+ico('gamepad',20)+'Jogar '+ico('down',15)+'</button></nav><div class="tools">'+btn('buscar','Buscar','search')+
   '<a class="ico marked '+(current==='salvos'?'active':'')+'" href="#salvos" title="Salvos" aria-label="Salvos">'+ico('mark')+(saved.size?'<b></b>':'')+'</a>'+
   btn('tema',light?'Usar tema escuro':'Usar tema claro',light?'moon':'sun','theme')+
   btn('menu','Abrir menu','menu','hamb')+'</div><div id="drop" hidden></div></div>'
-  $('#footer').innerHTML='<div class="wrap foot">'+signatureLogo(light)+'<div class="footer-links"><a href="'+authorInfo.link+'">O editor</a><button data-action="creditos">Créditos</button></div></div>'
+  const mobile=topbar.querySelector('.hamb')
+  mobile.setAttribute('aria-controls','drop')
+  mobile.setAttribute('aria-expanded','false')
+  $('#footer').innerHTML='<div class="wrap foot">'+signatureLogo(light)+'<div class="footer-links">'+(recife?.footer||'')+'<a href="'+authorInfo.link+'">O editor</a><button data-action="creditos">Créditos</button></div></div>'
 }
 function drop(kind){
  const el=$('#drop')
@@ -214,10 +252,15 @@ function drop(kind){
  const trigger=topbar.querySelector('[data-action="'+kind+'"]')
  trigger.setAttribute('aria-expanded','true')
  const games='<strong>Jogar</strong><div class="play-options">'+playLinks()+'</div>'
- el.innerHTML=kind==='menu'?'<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a>'+docNav(true)+'<a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button></div>'+games+'<strong>Editorias</strong><div>'+categories()+'</div>':kind==='jogar'?'<div class="play-options">'+playLinks()+'</div>':'<div>'+categories()+'</div>'
+ const local=recife?'<strong>IA no Recife</strong>'+recife.links:''
+ if(kind==='menu'){
+  el.innerHTML='<div class="mobnav"><a href="#inicio">Início</a><a href="#noticias">Notícias</a>'+docNav(true)+'<a href="#radar">No radar</a><a href="#salvos">Salvos</a><button data-action="tema">Trocar tema</button></div>'+local+games+'<strong>Editorias</strong><div>'+categories()+'</div>'
+ }else if(kind==='recife')el.innerHTML=recife.links
+ else if(kind==='jogar')el.innerHTML='<div class="play-options">'+playLinks()+'</div>'
+ else el.innerHTML='<div>'+categories()+'</div>'
  el.style.left=kind==='menu'?'':Math.max(0,Math.min(trigger.offsetLeft-10,topbar.querySelector('.bar').clientWidth-el.offsetWidth))+'px'
  el.scrollTop=0
- if(kind==='jogar')el.querySelector('a').focus({preventScroll:true})
+ el.querySelector('a')?.focus({preventScroll:true})
 }
 const shots=[
  ['https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4231510/9d5ec72ea8f8c422c6bb0b5c4d748355d171ebb9/page_bg_raw.jpg','Homer comemora de braços erguidos'],
@@ -383,7 +426,9 @@ function searchPage(){
  function change(){
  const t=txt(f.value)
  const items=[...approved,...studioGames,curvaCoral,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
+ if(recife && t)items.unshift(...recife.search(t))
  $('.matches').innerHTML=(items.length?items.map(a=>{
+   if(recife?.entries.includes(a))return '<a href="'+esc(a.url)+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(a===docIssue||a===curvaCoral)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(studioGames.includes(a))return '<a href="'+a.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+esc(a.title)+'</a>'
    return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
@@ -403,7 +448,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.skip')){e.preventDefault();main.focus();return}
  if(e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeBox();return}
  const [key,val]=(b?.dataset.action||'').split(':')
- if(menuOpen&&!['menu','editorias','jogar'].includes(key))drop('')
+ if(menuOpen&&!['menu','editorias','jogar','recife'].includes(key))drop('')
  if(e.target.closest('a[href^="#"]')&&popup.open)closeBox()
  if(!key)return
  switch(key){
@@ -412,7 +457,7 @@ document.addEventListener('click',e=>{
  case 'tema':{
  const t=document.documentElement.dataset.theme==='escuro'?'claro':'escuro'
  localStorage.setItem('replay:tema',t);document.documentElement.dataset.theme=t;menu();break}
- case 'jogar':case 'menu':case 'editorias':drop(key);break
+ case 'jogar':case 'menu':case 'editorias':case 'recife':drop(key);break
  case 'salvar':{
  const add=!saved.has(val)
  if(add)saved.add(val);else saved.delete(val)
@@ -441,7 +486,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.matches('.compare input'))$('.compare').style.setProperty('--pos',e.target.value+'%')})
 popup.addEventListener('cancel',e=>{e.preventDefault();closeBox()})
 document.addEventListener('focusin',e=>{
- if(menuOpen==='jogar'&&!e.target.closest('#drop,[data-action="jogar"]'))drop('')
+ if(menuOpen&&!e.target.closest('#drop,[data-action="'+menuOpen+'"]'))drop('')
 })
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return

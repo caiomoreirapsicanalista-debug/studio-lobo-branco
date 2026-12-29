@@ -53,6 +53,8 @@
 #count { font-weight:530; color:var(--texto) }
 .agenda noscript { display:block; margin:1rem 0; color:var(--texto) }
 #list { padding:0; list-style:none }
+.turmas {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
+.turmas time {font-weight:660;padding:.2rem .55rem;border-radius:4px;background:var(--painel);color:var(--azul)}
 #list li {
   display:grid; grid-template-columns:6.5rem minmax(0,1fr) minmax(13rem,26%);
   gap:clamp(18px,2vw,30px); padding:28px 0; border-bottom:1px solid var(--linha); align-items:start;
