@@ -131,7 +131,48 @@ const recife=(()=>{
    return words.every(w=>keys.some(s=>s.startsWith(w)))
   }):[]
  }
- return {links,footer,entries,search,panel}
+ // A rotina diária já publica esta lista. O navegador só lê a página da agenda ao abrir a busca.
+ async function encontros(){
+  let section
+  if(location.protocol==='file:'){
+   section=document.getElementById('agenda-local')?.content
+  }else{
+   const timeout=new AbortController()
+   const until=setTimeout(()=>timeout.abort(),6000)
+   try{
+    const r=await fetch(agenda.url,{cache:'no-store',signal:timeout.signal,redirect:'error'})
+    if(!r.ok)throw Error('Agenda indisponível')
+    const fragment=document.createElement('template')
+    fragment.innerHTML=await r.text()
+    section=fragment.content
+   }finally{clearTimeout(until)}
+  }
+  const list=section?.querySelector('#list')
+  if(!list)throw Error('Agenda indisponível')
+  const now=Date.now()
+  const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
+  const labels={cancelado:'Cancelado',adiado:'Adiado',esgotado:'Vagas esgotadas',divergencia:'Dados em conferência',indisponivel:'A confirmar'}
+  return Array.from(list.querySelectorAll('li[data-fim]')).flatMap(li=>{
+    const {inicio,fim,local,organizador,situacao}=li.dataset
+    const title=li.querySelector('h2')?.textContent
+    if(!title||!inicio||!local||!/^[a-z0-9-]+$/.test(li.id)||!(Date.parse(fim)>now))return []
+    const turnos=Array.from(li.querySelectorAll('.turmas time')).filter(t=>!t.dataset.ate || Date.parse(t.dataset.ate)>now)
+    const mesmaTurma=turnos.length && !turnos[0].dataset.ate
+    const mes=inicio.slice(0,7),nomeMes=meses[Number(mes.slice(5))-1]
+    const dia=d=>d.slice(8,10)
+    const dias=turnos.length ? turnos.map(t=>dia(t.dateTime)).join(mesmaTurma?' e ':' / ') :
+      inicio.slice(0,10)===fim.slice(0,10) ? dia(inicio) :
+      dia(inicio)+(mes===fim.slice(0,7)?'–'+dia(fim):'/'+inicio.slice(5,7)+' a '+dia(fim)+'/'+fim.slice(5,7))
+    const data=dias+(mes===fim.slice(0,7)?' '+nomeMes.slice(0,3):'')+' '+mes.slice(0,4)
+    const line=li.querySelector('.line')
+    const classes=turnos.map(t=>t.querySelector('.sr')?.textContent).join(' ')
+    const tag=['IA Recife',organizador,local,nomeMes,data,li.querySelector('.tag')?.textContent,
+       li.querySelector('.note')?.textContent,turnos.length?classes:line?.textContent].join(' ')
+    return [{title,tag,encontro:true,data,local:[local,labels[situacao]].filter(Boolean).join(' · '),
+      fim:Date.parse(fim),url:agenda.url+'?mes='+mes+'#'+li.id}]
+  })
+ }
+ return {links,footer,entries,search,panel,encontros}
 })()
 function signatureLogo(onLight=false){
  const src='marcas/intervalo/assinatura-'+(onLight?'claro':'escuro')+'.svg'
@@ -420,21 +461,80 @@ function showModal(name,html,cls=''){
 function photos(){
  showModal('The Simpsons: Hit & Run','<div class="photobox"><img src="'+shots[currentCover][0]+'" alt="'+esc(shots[currentCover][1])+'">'+btn('prev','Imagem anterior','left')+btn('next','Próxima imagem','right')+'</div><div class="legend"><span>'+esc(shots[currentCover][1])+'</span><span>'+(currentCover+1)+' / '+shots.length+'</span></div><small>Divulgação / Activision</small>','photos')
 }
+// Tokens inteiros para termos curtos (IA, PS), prefixos para digitação progressiva.
+function palavrasBusca(value){
+ const parts=txt(value).replace(/\b(demonstracoes|demonstracao|demos)\b/g,'demo').match(/[a-z0-9]+/g)||[]
+ const palavras=parts.filter(w=>!['o','a','as','os','um','uma','da','das','de','do','dos','em','no','na','nos','nas','e','para','por'].includes(w))
+ return [...new Set(palavras.length?palavras:parts)]
+}
+function encontrar(itens,term){
+ if(!term)return itens
+ const q=palavrasBusca(term)
+ if(!q.length)return []
+ const hits=(k,w)=>w.length>2?k.startsWith(w):k===w
+ const found=[]
+ for(const item of itens){
+  const head=palavrasBusca(item.title)
+  const extra=palavrasBusca([item.description,item.tag,item.category,item.platforms,item.deck,item.body].join(' '))
+  if(!q.every(w=>head.some(k=>hits(k,w))||extra.some(k=>hits(k,w))))continue
+  let score=q.reduce((n,w)=>n+(head.includes(w)?10:head.some(k=>hits(k,w))?6:0),0)
+  if(txt(item.title)===term)score+=30
+  if(item.encontro)score+=2
+  const completa=q.every(w=>head.includes(w)||extra.includes(w))
+  found.push({item,score,completa})
+ }
+ // Se o nome foi digitado por inteiro, “Ace Combat” não deve casar com “acesso” e “combate”.
+ const precisos=q.length>1 && found.some(hit=>hit.completa)
+ return found.filter(hit=>!precisos||hit.completa).sort((a,b)=>b.score-a.score).map(hit=>hit.item)
+}
+
 function searchPage(){
- showModal('Buscar no '+portalName,'<label class="searchbox">'+ico('search')+'<input autofocus type="search" placeholder="Tecnologia, jogo ou assunto" aria-label="Palavras da busca"></label><div class="matches"></div>','search')
- const f=$('.searchbox input')
- function change(){
- const t=txt(f.value)
- const items=[...approved,...studioGames,curvaCoral,docIssue,...data.radar].filter(a=>txt([a.title,a.description,a.tag,a.category,a.platforms,a.deck,a.body].join(' ')).includes(t))
- if(recife && t)items.unshift(...recife.search(t))
- $('.matches').innerHTML=(items.length?items.map(a=>{
+ showModal('Buscar no portal',
+  '<div class="searchbox">'+ico('search')+
+  '<button type="button" class="limpar" hidden aria-label="Limpar busca">'+ico('close',17)+'</button>'+
+  '<input autofocus type="search" maxlength="120" autocomplete="off" placeholder="Buscar" aria-label="Palavras da busca" aria-controls="resultados"></div>'+
+  '<div class="resumo-busca" aria-live="polite" aria-atomic="true"></div><div id="resultados" class="matches"></div>','search')
+ const f=$('.searchbox input'),clear=$('.limpar'),results=$('.matches'),summary=$('.resumo-busca')
+ const catalog=[...approved,...studioGames,curvaCoral,docIssue,...data.radar]
+ let events=[],loading=!!recife,failed=false
+ const row=a=>{
+   if(a.encontro)return '<a class="evento-busca" href="'+esc(a.url)+'"><span>'+ico('calendar',16)+'Agenda · '+esc(a.data)+'</span>'+esc(a.title)+'<small>'+esc(a.local)+'</small></a>'
    if(recife?.entries.includes(a))return '<a href="'+esc(a.url)+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(a===docIssue||a===curvaCoral)return '<a href="'+a.url+'"><span>'+esc(a.category)+'</span>'+esc(a.title)+'</a>'
    if(studioGames.includes(a))return '<a href="'+a.url+'"><span>'+ico('gamepad',16)+' Jogar</span>'+esc(a.title)+'</a>'
-   return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):a.source+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
- }).join(''):'<p>Nenhum resultado. Tente outro título ou plataforma.</p>')
+   return '<a '+(a.id?'href="'+esc(storyURL(a))+'"':'href="'+esc(a.url)+'"'+exterior)+'><span>'+(a.id?esc(a.category):esc(a.source)+' '+ico('link',12))+'</span>'+esc(a.title)+'</a>'
  }
- f.oninput=change;change();f.focus()
+ function change(){
+  const t=txt(f.value)
+  const items=t?encontrar(events.filter(a=>a.fim>Date.now()).concat(catalog),t):catalog
+  if(recife && t)items.unshift(...recife.search(t))
+  clear.hidden=!f.value
+  const n=items.length, count=n===1?'1 resultado':n+' resultados'
+  summary.textContent=!t?'Notícias, jogos, instituições e encontros':loading?'Consultando a agenda…':failed?count+' · Agenda indisponível no momento':n?count:'Nenhum resultado'
+  const active=results.contains(document.activeElement)?document.activeElement.getAttribute('href'):null
+  if(!active)results.scrollTop=0
+  if(n)results.innerHTML=items.map(row).join('')
+  else if(loading)results.replaceChildren()
+  else {
+   const terms=palavrasBusca(t)
+   const shorter=terms.filter(w=>w!=='demo')
+   const short=(shorter.length<terms.length?shorter:terms.slice(0,-1)).join(' ')
+   const suggestion=short && short!==t && encontrar(catalog,short).length
+   results.innerHTML='<p>Tente usar menos palavras ou confira a grafia.</p>'+
+     (suggestion?'<button class="action outline sugestao" type="button">Buscar “'+esc(short)+'”</button>':'')+
+     (recife?recife.links:'')
+   const suggest=results.querySelector('.sugestao')
+   if(suggest)suggest.onclick=()=>{f.value=short;f.focus();change()}
+  }
+  if(active)Array.from(results.querySelectorAll('a')).find(a=>a.getAttribute('href')===active)?.focus({preventScroll:true})
+ }
+ f.oninput=change
+ clear.onclick=()=>{f.value='';f.focus();change()}
+ change();f.focus()
+ if(recife)recife.encontros().then(list=>{events=list}).catch(()=>{failed=true}).finally(()=>{
+   loading=false
+   if(popup.open && f.isConnected && f.value)change()
+ })
 }
 
 function move(step){

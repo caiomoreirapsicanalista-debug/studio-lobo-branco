@@ -563,6 +563,44 @@ form .warning{font-weight:650;color:var(--accent);margin:12px 0}
 @media(max-width:375px){.quick-links a{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.story *, .front-lead *, .latest *{transition:none!important;scroll-behavior:auto!important}}
 
+/* Busca com destinos claros e textos em unidades relativas. */
+dialog.search{width:min(94vw,640px);max-height:88dvh;padding:0;scroll-padding-block:12px;overscroll-behavior:contain}
+.search .modalhead{padding:19px 22px 13px;gap:12px;margin:0}
+.search .modalhead h2{font-size:1.32rem;line-height:1.25;overflow-wrap:anywhere;letter-spacing:-.035em}
+.search .modalhead .ico{min-width:44px;min-height:44px;flex:none}
+.search .searchbox{margin-inline:22px;padding:0 7px 0 14px;gap:8px;min-height:52px}
+.search .searchbox>svg{color:var(--accent);flex:none}
+.search .searchbox input{padding:11px 0;font-size:1rem;line-height:1.5;color:var(--fg)}
+.search .searchbox:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.search .searchbox input::placeholder{color:var(--soft);opacity:1}
+.search .searchbox input::-webkit-search-cancel-button{display:none}
+.search .limpar{display:grid;place-items:center;background:transparent;border:none;cursor:pointer;color:var(--fg);order:1;padding:0;width:42px;height:44px;flex:none}
+.search .limpar[hidden]{display:grid;visibility:hidden;pointer-events:none}
+@media(min-height:570px){
+ dialog.search[open]{display:flex;flex-direction:column}
+ .search .modalhead,.search .searchbox,.search .resumo-busca{flex:none}
+ .search .matches{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+}
+.search .resumo-busca{font-size:.875rem;line-height:1.45;color:var(--soft);margin:17px 22px 5px;overflow-wrap:anywhere}
+.search .matches{padding:0 12px 14px;line-height:1.4;font-size:1rem;overflow-wrap:anywhere}
+.search .matches a,.search .matches p{padding:13px 10px;margin:0}
+.search .matches a span{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:.8rem;line-height:1.4;font-weight:640;margin:0 0 4px}
+.search .matches a small{display:block;color:var(--soft);font-size:.87rem;font-weight:440;margin-top:5px}
+.search .matches a:last-child{border-bottom:none}
+.search .matches a:is(:hover,:focus-visible),.search .limpar:hover{background:var(--hover);border-radius:8px}
+.search .matches a:focus-visible{outline-offset:-2px}
+.search .matches .rec-links a{display:flex;gap:10px;align-items:center;min-height:48px}
+.search .matches .rec-links a span{font-size:1rem;margin:0}
+.search .matches .sugestao{font-size:1rem;white-space:normal;max-width:100%;margin:4px 0 13px 8px}
+@media(max-width:480px){
+ .search .modalhead{padding:12px 12px 9px 16px}
+ .search .modalhead h2{font-size:1.14rem}
+ .search .searchbox{margin-inline:15px;padding-left:10px;gap:7px}
+ .search .resumo-busca{margin:14px 16px 2px}
+ .search .matches{padding:0 6px 10px}
+ .search .matches a,.search .matches p{padding-block:11px}
+}
+
 /* IA no Recife · atalhos comuns à capa, à editoria e às notícias */
 .rec-static {display:flex;align-items:center;gap:8px 24px;min-height:62px;flex-wrap:wrap;color:#d9ebff}
 .rec-static a {padding:10px 0}

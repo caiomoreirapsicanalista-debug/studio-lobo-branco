@@ -161,13 +161,12 @@ figcaption { margin-top: 10px; color: var(--suave); font-size: .8rem; line-heigh
 }
 .sumario a:hover, .sumario a[aria-current] { color: var(--azul); border-color: var(--sinal); }
 .texto { font-size: 1.16rem; line-height: 1.75; letter-spacing: -.008em; min-width: 0; }
-.texto section { scroll-margin-top: 34px; }
+.texto section, #guia { scroll-margin-top: 34px; }
 section + section { margin-top: 46px; }
 h2 { font-size: clamp(1.85rem, 2.7vw, 2.425rem); line-height: 1.11; letter-spacing: -.018em; margin-bottom: 20px; text-wrap: balance; }
 h3 { font-size: 1.48rem; line-height: 1.2; margin: 6px 0 10px; }
 .texto p + p { margin-top: 18px; }
 strong { color: var(--titulo); font-weight: 670; }
-abbr[title] { text-decoration-style: dotted; text-decoration-color: var(--suave); text-underline-offset: .2em; }
 mark { color: var(--titulo); background: var(--marca); font-weight: 650; padding: 1px 3px; }
 sup, sub { font-size: .7em; line-height: 0; }
 .citacao { margin: 36px 0; padding: 4px 0 4px 26px; border-left: 3px solid var(--sinal); }
@@ -349,7 +348,7 @@ body #footer + #slb-rever[hidden] {display:none}
         <div class="texto">
           <section id="inscricoes">
             <h2>Já dá para se inscrever?</h2>
-            <p>Até <time datetime="2026-12-24">24 de dezembro</time>, o Studio Lobo Branco não encontrou edital para alunos nos canais oficiais consultados. O Instituto Nacional de Inteligência Artificial (<abbr title="Instituto Nacional de Inteligência Artificial">INIA</abbr>) tem a meta de formar <mark>500 profissionais</mark>. O tamanho da primeira turma ainda está em aberto.</p>
+            <p>Até <time datetime="2026-12-24">24 de dezembro</time>, o Studio Lobo Branco não encontrou edital para alunos nos canais oficiais consultados. O Instituto Nacional de Inteligência Artificial (<a href="ia-no-recife/inia.html" aria-label="INIA no Guia IA no Recife">INIA</a>) tem a meta de formar <mark>500 profissionais</mark>. O tamanho da primeira turma ainda está em aberto.</p>
             <p>O plano do <a href="https://portodigital.org/noticia/porto-digital-e-mcti-lancam-instituto-nacional-de-inteligencia-artificial-com-investimento-de-r-120-milhoes/">Porto Digital</a> combina formação técnica e residência tecnológica em IA. Quem pretende participar ainda precisa saber qual será a escolaridade exigida e quando as aulas vão começar.</p>
           </section>
 
@@ -400,7 +399,7 @@ body #footer + #slb-rever[hidden] {display:none}
           </section>
 
           <hr>
-          <section id="fontes">
+          <section id="fontes" tabindex="-1">
             <h2>Fontes da reportagem</h2>
             <ul class="fontes">
               <li><a href="https://portodigital.org/noticia/porto-digital-e-mcti-lancam-instituto-nacional-de-inteligencia-artificial-com-investimento-de-r-120-milhoes/">Porto Digital</a> · Lançamento, investimento e formação</li>
@@ -489,19 +488,47 @@ document.addEventListener("click", evento => {
   if (!evento.target.closest(".barra")) mostrarMenu(false);
 });
 
+// A posição de rolagem volta pelo navegador. Se a página for recriada,
+// devolva também o foco à sigla, somente na entrada de histórico de origem.
+const sigla = document.querySelector('#inscricoes a[href="ia-no-recife/inia.html"]');
+sigla.addEventListener("click", evento => {
+  if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+  history.replaceState({...history.state, voltarAoInia: true}, "");
+});
+window.addEventListener("pageshow", () => {
+  if (!history.state?.voltarAoInia) return;
+  const {voltarAoInia, ...resto} = history.state;
+  history.replaceState(resto, "");
+  sigla.focus({preventScroll: true});
+});
+
 const links = [...document.querySelectorAll(".sumario a")];
-const secoes = links.map(link => document.getElementById(link.hash.slice(1)));
-function indicarSecao() {
-  let atual = 0;
-  secoes.forEach((secao, i) => {
-    if (secao.getBoundingClientRect().top <= 95) atual = i;
-  });
-  if (window.scrollY + window.innerHeight >= raiz.scrollHeight - 2) atual = secoes.length - 1;
-  links.forEach((link, i) => {
-    if (i === atual) link.setAttribute("aria-current", "location");
+// As fontes vêm antes do guia no texto, mas depois dele no sumário.
+const secoes = [...document.querySelectorAll(".texto section[id], .texto .acesso")];
+const fontes = document.getElementById("fontes");
+function indicarSecao(evento) {
+  let atual = secoes[0];
+  for (const secao of secoes) {
+    if (secao.getBoundingClientRect().top <= 95) atual = secao;
+  }
+  const fim = window.scrollY + window.innerHeight >= raiz.scrollHeight - 2;
+  if (fim) atual = secoes[secoes.length - 1];
+  // Em telas altas, dois destinos diferentes podem levar ao mesmo fim de página.
+  const juntos = fim && fontes.getBoundingClientRect().top >= 0;
+  if (juntos && location.hash === "#fontes") atual = fontes;
+  // O foco distingue os links visíveis juntos, sem travar a rolagem posterior.
+  if (juntos || evento?.type === "focusin") {
+    atual = document.activeElement.closest(".acesso, #fontes") || atual;
+  }
+  const destino = atual.id || atual.getAttribute("aria-labelledby");
+  links.forEach(link => {
+    if (link.hash === "#" + destino) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }
+window.addEventListener("hashchange", indicarSecao);
+window.addEventListener("focusin", indicarSecao);
+window.addEventListener("pageshow", indicarSecao);
 window.addEventListener("scroll", indicarSecao, {passive: true});
 window.addEventListener("resize", indicarSecao);
 window.addEventListener("load", indicarSecao);

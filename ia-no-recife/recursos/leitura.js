@@ -1,5 +1,27 @@
 /* A estrutura, os caminhos entre os verbetes e os atalhos funcionam sem este arquivo. */
 (() => {
+  // Só os caminhos do próprio guia transportam o mês escolhido.
+  const month = new URL(location.href).searchParams.get("mes");
+  const file = location.protocol === "file:";
+  const carryMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(month);
+  const day = new URL(location.href).searchParams.get("dia") || "";
+  const carryDay = /^[1-7]$/.test(day);
+  if (file || carryMonth || carryDay) {
+    const paths = new Set(["./", "agenda/"]);
+    for (const entry of document.querySelectorAll(".indice a[href]")) {
+      const path = entry.getAttribute("href").split(/[?#]/)[0];
+      if (/^[a-z-]+\.html$/.test(path)) paths.add(path);
+    }
+    for (const link of document.querySelectorAll("a[href]")) {
+      const path = link.getAttribute("href").split(/[?#]/)[0];
+      if (!paths.has(path)) continue;
+      const url = new URL(link.href);
+      if (file && path.endsWith("/")) url.pathname += "index.html";
+      if (carryMonth) url.searchParams.set("mes", month);
+      if (carryDay) url.searchParams.set("dia", day);
+      link.href = url.href;
+    }
+  }
   const root = document.documentElement;
   const theme = document.getElementById("tema");
   const menu = document.getElementById("menu");

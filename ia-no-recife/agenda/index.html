@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://studiolobobranco.com.br/ia-no-recife/agenda/">
 <link rel="icon" href="../../icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../recursos/base.css">
-<link rel="stylesheet" href="agenda.css">
+<link rel="stylesheet" href="agenda.css?v=69becee555">
 <script>
 try {
   if (localStorage.getItem("replay:tema") === "claro") {
@@ -17,7 +17,7 @@ try {
   }
 } catch {}
 </script>
-<script defer src="agenda.js"></script>
+<script defer src="agenda.js?v=b2b08dfc5d"></script>
 <link rel="stylesheet" href="../../preferencias.css?v=60d69d90f4">
 <script defer src="../../audiencia.js?v=60d69d90f4" data-edicao="portal"></script>
 <script defer src="../../preferencias.js?v=60d69d90f4"></script>
@@ -44,22 +44,25 @@ try {
   </div>
   <div id="controls" hidden>
     <label for="period">Mês <select id="period"><option value="">Todos os meses</option><option value="2027-01">Janeiro de 2027</option><option value="2027-02">Fevereiro de 2027</option><option value="2027-03">Março de 2027</option><option value="2027-07">Julho de 2027</option></select></label>
+    <label for="weekday">Dia <select id="weekday" aria-label="Dia da semana"><option value="">Todos os dias</option><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="7">Domingo</option></select></label>
     <span id="count" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
   <noscript>Esta lista é uma edição estática. Confira a data e o prazo no site de cada evento.</noscript>
   <ol id="list" aria-label="Encontros por data" role="list">
-<li id="treina-recife-ia-na-pratica-janeiro" data-meses="2027-01" data-fim="2027-01-16T16:00:00-03:00">
+<li id="treina-recife-ia-na-pratica-janeiro" data-meses="2027-01" data-fim="2027-01-16T16:00:00-03:00"
+  data-inicio="2027-01-09T09:00:00-03:00" data-local="Treina Recife · Empresarial Palmira 2" data-organizador="Treina Recife" data-situacao="consultar">
   <div class="date"><b class="range">Jan</b><span>2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Curso para iniciantes</p>
     <h2>IA na Prática</h2>
-    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 9h às 16h.<span class="turmas"><time datetime="2027-01-09T09:00:00-03:00">9/01</time> <time datetime="2027-01-16T09:00:00-03:00">16/01</time></span></span></p>
+    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 9h às 16h.<span class="turmas"><time datetime="2027-01-09T09:00:00-03:00"><span aria-hidden="true">Sáb</span><span class="sr">Sábado</span> 09/01</time><time datetime="2027-01-16T09:00:00-03:00"><span aria-hidden="true">Sáb</span><span class="sr">Sábado</span> 16/01</time></span></span></p>
     <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Treina Recife · Empresarial Palmira 2<br>Av. Conde da Boa Vista, 1410, sala 16, Boa Vista</span></p>
     <p class="note">Em dois sábados, a turma aprende a criar um assistente com documentos próprios e a automatizar tarefas com IA.</p>
   </div>
   <div class="act"><p><b>3 × R$ 175 no cartão (R$ 525 no total)</b>Uma matrícula para as 12 horas. É preciso saber usar e-mail, arquivos na nuvem e planilhas.</p><a class="cta" href="https://conteudo.treinarecife.com.br/ia-na-pratica" data-calendario="https://conteudo.treinarecife.com.br/ia-na-pratica" target="_blank" rel="noopener noreferrer"><span>Consultar curso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — IA na Prática (nova aba)</span></a></div>
 </li>
-<li id="hsbs-future-talks-2027" data-meses="2027-01" data-fim="2027-01-14T19:30:00-03:00">
+<li id="hsbs-future-talks-2027" data-meses="2027-01" data-fim="2027-01-14T19:30:00-03:00"
+  data-inicio="2027-01-14T16:30:00-03:00" data-local="Lounge do Moinho Recife Business &amp; Life" data-organizador="HSBS Soluções" data-situacao="consultar">
   <div class="date"><span class="sr">14 de janeiro de 2027</span><b aria-hidden="true">14</b><span aria-hidden="true">jan 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Negócios</p>
@@ -70,40 +73,44 @@ try {
   </div>
   <div class="act"><p><b>Valor a consultar</b>Consulte a disponibilidade na Sympla.</p><a class="cta" href="https://www.sympla.com.br/evento/hsbs-future-talks-2027/3684652" data-calendario="https://www.sympla.com.br/evento/hsbs-future-talks-2027/3684652" target="_blank" rel="noopener noreferrer"><span>Ver ingressos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — HSBS Future Talks 2027 (nova aba)</span></a></div>
 </li>
-<li id="treina-recife-claude-janeiro" data-meses="2027-01" data-fim="2027-01-20T22:00:00-03:00">
+<li id="treina-recife-claude-janeiro" data-meses="2027-01" data-fim="2027-01-20T22:00:00-03:00"
+  data-inicio="2027-01-18T19:00:00-03:00" data-local="Treina Recife · Empresarial Palmira 2" data-organizador="Treina Recife" data-situacao="consultar">
   <div class="date"><b class="range">Jan</b><span>2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Oficina</p>
     <h2>Workshop de Claude IA</h2>
-    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 19h às 22h.<span class="turmas"><time datetime="2027-01-18T19:00:00-03:00">18/01</time> <time datetime="2027-01-20T19:00:00-03:00">20/01</time></span></span></p>
+    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 19h às 22h.<span class="turmas"><time datetime="2027-01-18T19:00:00-03:00"><span aria-hidden="true">Seg</span><span class="sr">Segunda</span> 18/01</time><time datetime="2027-01-20T19:00:00-03:00"><span aria-hidden="true">Qua</span><span class="sr">Quarta</span> 20/01</time></span></span></p>
     <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Treina Recife · Empresarial Palmira 2<br>Av. Conde da Boa Vista, 1410, sala 16, Boa Vista</span></p>
     <p class="note">Em duas noites, a turma personaliza o Claude e usa o Cowork para organizar arquivos e preparar relatórios.</p>
   </div>
   <div class="act"><p><b>R$ 360 pelas duas aulas</b>A escola exige experiência com ferramentas de IA e assinatura Claude Pro. Consulte o parcelamento no cartão.</p><a class="cta" href="https://conteudo.treinarecife.com.br/claude" data-calendario="https://conteudo.treinarecife.com.br/claude" target="_blank" rel="noopener noreferrer"><span>Consultar curso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — Workshop de Claude IA (nova aba)</span></a></div>
 </li>
-<li id="claude-chatgpt-recife-fevereiro" data-meses="2027-02" data-fim="2027-02-20T17:00:00-03:00">
+<li id="claude-chatgpt-recife-fevereiro" data-meses="2027-02" data-fim="2027-02-20T17:00:00-03:00"
+  data-inicio="2027-02-18T09:00:00-03:00" data-local="Marante Executive Hotel" data-organizador="Expert Digital" data-situacao="consultar">
   <div class="date"><b class="range">Fev</b><span>2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Curso</p>
     <h2>Claude e ChatGPT na Prática</h2>
-    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Turmas das 9h às 17h. Escolha um dia.<span class="turmas"><time datetime="2027-02-18T09:00:00-03:00" data-ate="2027-02-18T17:00:00-03:00">18/02</time> <time datetime="2027-02-19T09:00:00-03:00" data-ate="2027-02-19T17:00:00-03:00">19/02</time> <time datetime="2027-02-20T09:00:00-03:00" data-ate="2027-02-20T17:00:00-03:00">20/02</time></span></span></p>
+    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Cada turma dura um dia, das 9h às 17h.<span class="turmas"><time datetime="2027-02-18T09:00:00-03:00" data-ate="2027-02-18T17:00:00-03:00"><span aria-hidden="true">Qui</span><span class="sr">Quinta</span> 18/02</time><time datetime="2027-02-19T09:00:00-03:00" data-ate="2027-02-19T17:00:00-03:00"><span aria-hidden="true">Sex</span><span class="sr">Sexta</span> 19/02</time><time datetime="2027-02-20T09:00:00-03:00" data-ate="2027-02-20T17:00:00-03:00"><span aria-hidden="true">Sáb</span><span class="sr">Sábado</span> 20/02</time></span></span></p>
     <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Marante Executive Hotel<br>Av. Eng. Domingos Ferreira, 668, Pina</span></p>
-    <p class="note">A Expert Digital apresenta o uso de Claude e ChatGPT em tarefas de trabalho. O conteúdo é o mesmo nas três turmas.</p>
+    <p class="note">A Expert Digital apresenta o uso de Claude e ChatGPT em tarefas de trabalho. O conteúdo é o mesmo em todas as datas.</p>
   </div>
   <div class="act"><p><b>R$ 397 à vista ou 12 × R$ 41,06 no cartão</b>O valor cobre uma turma. Assinaturas pagas são opcionais e não estão incluídas.</p><a class="cta" href="https://expertdigitaloficial.com.br/claude-chatgpt-recife" data-calendario="https://expertdigitaloficial.com.br/claude-chatgpt-recife" target="_blank" rel="noopener noreferrer"><span>Consultar turmas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — Claude e ChatGPT na Prática (nova aba)</span></a></div>
 </li>
-<li id="audens-ia-executivos-fevereiro" data-meses="2027-02" data-fim="2027-02-24T19:00:00-03:00">
+<li id="audens-ia-executivos-fevereiro" data-meses="2027-02" data-fim="2027-02-24T19:00:00-03:00"
+  data-inicio="2027-02-23T09:00:00-03:00" data-local="RioMar Trade Center, Torre 4, 23º andar" data-organizador="Audens Edu" data-situacao="consultar">
   <div class="date"><b class="range">Fev</b><span>2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Negócios</p>
     <h2>Formação em IA para executivos</h2>
-    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 9h às 19h.<span class="turmas"><time datetime="2027-02-23T09:00:00-03:00">23/02</time> <time datetime="2027-02-24T09:00:00-03:00">24/02</time></span></span></p>
+    <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Aulas da mesma turma, das 9h às 19h.<span class="turmas"><time datetime="2027-02-23T09:00:00-03:00"><span aria-hidden="true">Ter</span><span class="sr">Terça</span> 23/02</time><time datetime="2027-02-24T09:00:00-03:00"><span aria-hidden="true">Qua</span><span class="sr">Quarta</span> 24/02</time></span></span></p>
     <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>RioMar Trade Center, Torre 4, 23º andar<br>Av. República do Líbano, 256, Pina</span></p>
     <p class="note">A formação da Audens Edu inclui uma aula prévia de ambientação e dois dias presenciais para criar e testar agentes de IA em tarefas de gestão.</p>
   </div>
   <div class="act"><p><b>De R$ 4.500 a R$ 6.000 pelo curso</b>A organização seleciona por perfil e confirma o valor e a vaga após o contato. Há parcelamento no cartão.</p><a class="cta" href="https://audensedu.com.br/formacao-em-inteligencia-artificial-para-executivo-da-audens-edu/" data-calendario="https://audensedu.com.br/formacao-em-inteligencia-artificial-para-executivo-da-audens-edu/" target="_blank" rel="noopener noreferrer"><span>Consultar curso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — Formação em IA para executivos (nova aba)</span></a></div>
 </li>
-<li id="oficina-cella-lak27" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="oficina-cella-lak27" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="Cella e SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -114,7 +121,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 100 pela oficina</b>A oficina é paga à parte. Escolha a atividade no cadastro geral da LAK27. Com poucas inscrições, a oficina pode ser cancelada.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — Oficina Cella da LAK27 (nova aba)</span></a></div>
 </li>
-<li id="lak27-agentes" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="lak27-agentes" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -125,7 +133,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 100 pela oficina</b>Somente por convite. O valor é separado do ingresso do congresso.</p><a class="cta" href="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Ver calendário</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · AI Agents Academy (nova aba)</span></a></div>
 </li>
-<li id="lak27-xai-ed" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="lak27-xai-ed" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -136,7 +145,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 100 pela oficina</b>A oficina exige inscrição no congresso e cobra a taxa à parte.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · IA explicável na educação (nova aba)</span></a></div>
 </li>
-<li id="lak27-autonomia" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00">
+<li id="lak27-autonomia" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -147,7 +157,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. No cadastro, procure “Tracing Epistemic Agency”.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Aprendizagem em grupo com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-evidence" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00">
+<li id="lak27-evidence" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -158,7 +169,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. Não é preciso programar nem enviar artigo.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · O que o aluno aprendeu com IA? (nova aba)</span></a></div>
 </li>
-<li id="lak27-assess" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00">
+<li id="lak27-assess" data-meses="2027-03" data-fim="2027-03-08T12:30:00-03:00"
+  data-inicio="2027-03-08T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -169,7 +181,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. A apresentação de projeto é opcional.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Avaliações na era da IA generativa (nova aba)</span></a></div>
 </li>
-<li id="avaliacao-automatica-lak27" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="avaliacao-automatica-lak27" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="divergencia">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -180,7 +193,8 @@ try {
   </div>
   <div class="act"><p><b>Dados em conferência</b>US$ 60 pela oficina. A LAK27 indica a tarde. A equipe da oficina prevê das 9h às 13h. Confirme o turno antes de se inscrever.</p><a class="cta" href="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Ver calendário</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Avaliação de respostas com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-crossmmla" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="lak27-crossmmla" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -191,7 +205,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. É possível usar dados próprios ou exemplos da equipe.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Voz, gestos e interação com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-ai-lit" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00">
+<li id="lak27-ai-lit" data-meses="2027-03" data-fim="2027-03-08T17:00:00-03:00"
+  data-inicio="2027-03-08T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">8 de março de 2027</span><b aria-hidden="true">08</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -202,7 +217,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. É possível participar sem apresentar artigo.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Como conferir respostas da IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-genai-la" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00">
+<li id="lak27-genai-la" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00"
+  data-inicio="2027-03-09T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -213,7 +229,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. A atividade será em inglês e aceita participantes sem artigo.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Agentes de IA e aprendizagem (nova aba)</span></a></div>
 </li>
-<li id="lak27-curriculo" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00">
+<li id="lak27-curriculo" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00"
+  data-inicio="2027-03-09T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -224,7 +241,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. Procure “Curriculum Analytics” no cadastro.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Análise de currículos com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-innovatedesign" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00">
+<li id="lak27-innovatedesign" data-meses="2027-03" data-fim="2027-03-09T12:30:00-03:00"
+  data-inicio="2027-03-09T09:00:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -235,7 +253,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. Não é preciso ter participado das edições anteriores.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Planejamento de aulas com IA (nova aba)</span></a></div>
 </li>
-<li id="taila-lak27" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00">
+<li id="taila-lak27" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00"
+  data-inicio="2027-03-09T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="TAILA e SoLAR" data-situacao="divergencia">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -246,7 +265,8 @@ try {
   </div>
   <div class="act"><p><b>Dados em conferência</b>US$ 60 pela oficina. Taxa à parte. A oficina cita 15 de janeiro como prazo de inscrição. A LAK27 trata a data como fim do desconto no congresso. Confirme o prazo.</p><a class="cta" href="https://sites.google.com/view/taila-lak27/about" data-calendario="https://sites.google.com/view/taila-lak27/about" target="_blank" rel="noopener noreferrer"><span>Ver calendário</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Oficina TAILA (nova aba)</span></a></div>
 </li>
-<li id="lak27-autoria" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00">
+<li id="lak27-autoria" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00"
+  data-inicio="2027-03-09T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -257,7 +277,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. Procure “From AI Interaction to Evidence of Learning” no cadastro.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Autoria na escrita acadêmica com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-hina" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00">
+<li id="lak27-hina" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00"
+  data-inicio="2027-03-09T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="divergencia">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -268,7 +289,8 @@ try {
   </div>
   <div class="act"><p><b>Dados em conferência</b>US$ 60 pela oficina. A LAK27 indica a tarde. A programação provisória da HINA aponta a manhã. Confirme o turno com a organização.</p><a class="cta" href="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Ver calendário</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Redes de interação com IA (nova aba)</span></a></div>
 </li>
-<li id="lak27-psicometria" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00">
+<li id="lak27-psicometria" data-meses="2027-03" data-fim="2027-03-09T17:00:00-03:00"
+  data-inicio="2027-03-09T13:30:00-03:00" data-local="Mar Hotel Conventions" data-organizador="SoLAR" data-situacao="consultar">
   <div class="date"><span class="sr">9 de março de 2027</span><b aria-hidden="true">09</b><span aria-hidden="true">mar 2027</span></div>
   <div class="sobre">
     <p class="tag">Presencial · Educação</p>
@@ -279,7 +301,8 @@ try {
   </div>
   <div class="act"><p><b>US$ 60 pela oficina</b>Taxa à parte. Não é preciso enviar artigo para participar.</p><a class="cta" href="https://solar.swoogo.com/lak27" data-calendario="https://www.solaresearch.org/events/lak/lak27/pre-conference-schedule/" target="_blank" rel="noopener noreferrer"><span>Cadastro da LAK27</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg><span class="sr"> — LAK27 · Psicometria e modelos de linguagem (nova aba)</span></a></div>
 </li>
-<li id="ctrl-e-2027" data-meses="2027-07" data-fim="2027-07-30T18:00:00-03:00">
+<li id="ctrl-e-2027" data-meses="2027-07" data-fim="2027-07-30T18:00:00-03:00"
+  data-inicio="2027-07-27T13:00:00-03:00" data-local="CCSA da UFPE" data-organizador="Comissão organizadora do Ctrl+E" data-situacao="divergencia">
   <div class="date"><span class="sr">27 de julho de 2027 a 30 de julho de 2027</span><b aria-hidden="true" class="range">27–30</b><span aria-hidden="true">jul 2027</span></div>
   <div class="sobre">
     <p class="tag">Híbrido · Educação</p>
@@ -294,7 +317,7 @@ try {
   <div id="empty" hidden>
     <h2>Sem encontros confirmados</h2>
     <p id="explain">Consulte as organizações do guia enquanto aguardamos novas datas.</p>
-    <button class="cta" id="reset" type="button" hidden>Ver todos os meses</button>
+    <button class="cta" id="reset" type="button" hidden>Limpar filtros</button>
   </div>
 </main>
 <footer id="footer"><span>Fontes conferidas em 29 de dezembro de 2026</span><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Voltar ao guia</a></footer>

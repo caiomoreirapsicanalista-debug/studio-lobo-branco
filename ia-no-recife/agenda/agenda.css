@@ -50,11 +50,28 @@
   min-height:44px; padding:6px 10px; border-radius:6px; max-width:100%; font-weight:550;
 }
 #controls label { display:flex; align-items:center; gap:10px; font-weight:620; flex-wrap:wrap; max-width:100% }
-#count { font-weight:530; color:var(--texto) }
+#count { font-weight:530; color:var(--texto); margin-inline-start:auto }
+#controls {justify-content:flex-start;column-gap:20px}
+@container agenda (max-width:38rem) {
+  #controls {column-gap:9px}
+  #controls label {display:grid;gap:4px;flex:1 1 8.7rem}
+  #controls select {width:100%;min-width:0;padding-inline:6px}
+  #count {flex-basis:100%;margin-inline-start:0}
+}
+@container agenda (max-width:21rem) {
+  #controls label {display:flex;flex:1 1 100%;justify-content:space-between}
+  #controls select {width:auto;flex:1 1 75%}
+}
 .agenda noscript { display:block; margin:1rem 0; color:var(--texto) }
 #list { padding:0; list-style:none }
 .turmas {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
-.turmas time {font-weight:660;padding:.2rem .55rem;border-radius:4px;background:var(--painel);color:var(--azul)}
+.turmas time {display:grid;justify-items:center;font-weight:680;padding:.32rem .55rem;border-radius:6px;background:var(--painel);color:var(--azul);white-space:nowrap}
+.turmas time[hidden]{display:none}
+.turmas time span[aria-hidden]{font-size:.8em;letter-spacing:.04em;text-transform:uppercase;color:inherit}
+#list li:target{scroll-margin-top:1rem;background:linear-gradient(110deg,color-mix(in srgb,var(--azul) 8%,transparent),transparent 85%);box-shadow:inset 0 3px var(--azul)}
+#list li:target h2{scroll-margin-top:6rem}
+#list li h2:focus-visible{outline:2px solid var(--azul);outline-offset:4px}
+@media(max-width:400px){.turmas{gap:.32rem}.turmas time{padding:.25rem .35rem;font-size:.92em}}
 #list li {
   display:grid; grid-template-columns:6.5rem minmax(0,1fr) minmax(13rem,26%);
   gap:clamp(18px,2vw,30px); padding:28px 0; border-bottom:1px solid var(--linha); align-items:start;
