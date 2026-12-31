@@ -23,6 +23,16 @@
   window[disabled] = true;
   let state = null, expires = 0, active = false, loaded = false, timer;
   let current = '', previous = '', scrolled = false;
+  // Só os quatro valores públicos do anúncio. Nunca copiar a consulta, fbclid ou dados livres.
+  let dominoFeed = false;
+  function fromDominoFeed() {
+    if (independent || pathFor(location) !== '/bora-de-domino/') return false;
+    const params = new URLSearchParams(location.search);
+    return Object.entries({
+      utm_source: 'instagram', utm_medium: 'paid_social',
+      utm_campaign: 'bora_de_domino_recife', utm_content: 'a_feed'
+    }).every(([key, value]) => params.getAll(key).length === 1 && params.get(key) === value);
+  }
   let lastReadingScroll = 0;
   const chapters = new Set();
   const edition = document.getElementById('edicao');
@@ -134,6 +144,7 @@
     scrolled = false;
     send('set', context());
     event('page_view');
+    if (dominoFeed && current === '/bora-de-domino/') event('domino_feed_visita');
     onChapter();
   }
   // A tag agrupa eventos e uma saída rápida pode descartar o último clique.
@@ -166,6 +177,8 @@
     const base = { origem_pagina: current, posicao: pos };
     if (a.origin !== location.origin) {
       event('click', { ...base, link_domain: a.hostname, outbound: true });
+      if (dominoFeed && current === '/bora-de-domino/' && a.origin === 'https://meli.la' &&
+          a.matches('a.preco[rel~="sponsored"]')) event('domino_feed_preco');
       return;
     }
     if (documentary && a.hash && a.pathname === location.pathname) return;
@@ -186,6 +199,7 @@
   function start() {
     if (active || (!production && !localTest)) return;
     active = true;
+    dominoFeed = fromDominoFeed();
     window[disabled] = false;
     window.dataLayer = window.dataLayer || [];
     const settings = {
@@ -194,6 +208,10 @@
       cookie_expires: 90 * 86400, cookie_update: false, cookie_flags: 'SameSite=Lax;Secure',
       page_location: location.origin + pathFor(location), page_referrer: origin(document.referrer)
     };
+    if (dominoFeed) Object.assign(settings, {
+      campaign_source: 'instagram', campaign_medium: 'paid_social',
+      campaign_name: 'bora_de_domino_recife', campaign_content: 'a_feed'
+    });
     if (!loaded) {
       loaded = true;
       // A tag do fluxo pode iniciar na mensagem 'js'. Evitar um primeiro envio
@@ -219,6 +237,7 @@
   function stop() {
     window[disabled] = true;
     active = false;
+    dominoFeed = false;
     current = previous = '';
     try { sessionStorage.removeItem(pendingKey); } catch { /* Armazenamento indisponível. */ }
     if (!independent) {
