@@ -210,6 +210,13 @@ function arg(){
  try{return location.hash?decodeURIComponent(location.hash.split('/')[1]||''):(direct()?.id||'')}
  catch{return ''}
 }
+function temaDaJogada(){
+ const claro = document.documentElement.dataset.theme === 'claro'
+ for (const link of main.querySelectorAll('.slb-jogada a')) {
+  link.hash = link.classList.contains('jogada-atalho')
+   ? (claro ? 'cenas-claro' : 'cenas') : (claro ? 'abertura-clara' : '')
+ }
+}
 function render(){
  checkSection()
  const key=route(), item=key==='materia'?approved.find(a=>a.id===arg()):null
@@ -220,7 +227,8 @@ function render(){
  menuOpen='';menu()
  const pages={documentarios:()=>docShelf,inicio:home,autor:authorPage,noticias:collection,editoria:collection,salvos:collection,radar:collection,materia:()=>article(item)}
  main.innerHTML=Object.hasOwn(pages,key)?pages[key]():home()
- if(key==='inicio')main.querySelector('.front-lead')?.insertAdjacentHTML('afterend','<div class="wrap">'+recife.panel+'</div>')
+ if(key==='inicio')main.querySelector('.front-lead')?.insertAdjacentHTML('afterend','<div class="wrap">'+"<section class=\"slb-jogada\" aria-labelledby=\"titulo-jogada\">\n  <img src=\"por-dentro-da-jogada/media/curva.svg\" alt=\"\" width=\"560\" height=\"420\">\n  <div>\n    <h2 id=\"titulo-jogada\"><a href=\"por-dentro-da-jogada/\">Por dentro da jogada</a></h2>\n    <p>O controle da Cobrinha Coral, a câmera de God of War e a perseguição em Astro Bot.</p>\n  </div>\n  <a class=\"jogada-atalho\" href=\"por-dentro-da-jogada/#cenas\">Ver as três cenas <span aria-hidden=\"true\">→</span></a>\n</section>"+recife.panel+'</div>')
+ if(key==='inicio')temaDaJogada()
  if(key==='editoria'&&txt(arg())==='inteligencia artificial')main.querySelector('.filters')?.insertAdjacentHTML('afterend',recife.panel)
  document.querySelector('meta[name="author"]')?.remove()
  if(main.querySelector('.story,.author-header')){
@@ -556,7 +564,7 @@ document.addEventListener('click',e=>{
  case 'fechar':closeBox();break
  case 'tema':{
  const t=document.documentElement.dataset.theme==='escuro'?'claro':'escuro'
- localStorage.setItem('replay:tema',t);document.documentElement.dataset.theme=t;menu();break}
+ localStorage.setItem('replay:tema',t);document.documentElement.dataset.theme=t;temaDaJogada();menu();break}
  case 'jogar':case 'menu':case 'editorias':case 'recife':drop(key);break
  case 'salvar':{
  const add=!saved.has(val)

@@ -659,3 +659,27 @@ dialog.search{width:min(94vw,640px);max-height:88dvh;padding:0;scroll-padding-bl
  .foot .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
  .foot .footer-links button{text-align:left}
 }
+
+/* Apenas a chamada da capa. As cores vêm do tema do portal. */
+.slb-jogada {
+  display: grid;
+  grid-template-columns: clamp(78px,8vw,110px) 1fr auto;
+  align-items: center;
+  gap: clamp(16px,2vw,32px);
+  padding: 14px clamp(16px,2.5vw,32px);
+  margin-block: clamp(16px,2vw,28px);
+  border-block: 1px solid var(--line);
+  background: linear-gradient(102deg, #207bff1a, transparent 68%);
+}
+.slb-jogada img { width: 100%; height: auto; }
+.slb-jogada h2 { font: 800 clamp(1.5rem,2.2vw,2rem)/1.06 Barlow, sans-serif; letter-spacing: -.015em; }
+.slb-jogada p { color: var(--soft); margin-top: 5px; font-size: .9375rem; }
+.slb-jogada a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.jogada-atalho { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; color: var(--accent); font-weight: 700; }
+.jogada-atalho span { font-size: 1.375rem; }
+@media (max-width: 760px) {
+  .slb-jogada { grid-template-columns: 20% 1fr; row-gap: 0; padding: 16px 8px 8px; }
+  .slb-jogada img { align-self: start; margin-top: 3px; }
+  .slb-jogada p { font-size: .875rem; line-height: 1.45; }
+  .jogada-atalho { grid-column: 2; margin-top: 6px; justify-self: start; }
+}
